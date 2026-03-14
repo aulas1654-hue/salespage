@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços — XPIRIA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ── Linear CSS tokens (verbatim from index.html) ── */
+    :root {
+      --header-height: 72px;
+      --header-blur: 20px;
+      --page-padding-inline: 24px;
+      --page-padding-block: 64px;
+      --homepage-outer-padding: 46px;
+      --homepage-max-width: calc(1344px + var(--homepage-outer-padding) * 2);
+      --homepage-padding-inset: 32px;
+      --grid-columns: 12;
+      --radius-4: 4px;
+      --radius-6: 6px;
+      --radius-8: 8px;
+      --radius-12: 12px;
+      --radius-16: 16px;
+      --radius-24: 24px;
+      --radius-rounded: 9999px;
+      --font-weight-light: 300;
+      --font-weight-normal: 400;
+      --font-weight-medium: 510;
+      --font-weight-semibold: 590;
+      --font-weight-bold: 680;
+      --speed-regularTransition: 0.25s;
+      --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+      --title-7-size: 3.5rem;
+      --title-7-line-height: 1.1;
+      --title-7-letter-spacing: -0.022em;
+      --title-6-size: 3rem;
+      --title-6-line-height: 1;
+      --title-6-letter-spacing: -0.022em;
+      --title-5-size: 2.5rem;
+      --title-5-line-height: 1.1;
+      --title-5-letter-spacing: -0.022em;
+      --title-4-size: 2rem;
+      --title-4-line-height: 1.125;
+      --title-4-letter-spacing: -0.022em;
+      --text-regular-size: 0.9375rem;
+      --text-regular-line-height: 1.6;
+      --text-regular-letter-spacing: -0.011em;
+      --text-small-size: 0.875rem;
+      --text-small-line-height: 1.5;
+      --text-mini-size: 0.8125rem;
+      --text-mini-line-height: 1.5;
+      --color-bg-primary: #08090a;
+      --color-bg-secondary: #1c1c1f;
+      --color-bg-tertiary: #232326;
+      --color-bg-quaternary: #28282c;
+      --color-bg-marketing: #010102;
+      --color-bg-panel: #0f1011;
+      --color-border-primary: #23252a;
+      --color-border-secondary: #34343a;
+      --color-border-tertiary: #3e3e44;
+      --color-border-translucent: rgba(255, 255, 255, 0.05);
+      --color-border-translucent-strong: rgba(255, 255, 255, 0.08);
+      --color-text-primary: #f7f8f8;
+      --color-text-secondary: #d0d6e0;
+      --color-text-tertiary: #8a8f98;
+      --color-text-quaternary: #62666d;
+      --color-link-primary: #828fff;
+      --color-brand-bg: #5e6ad2;
+      --color-accent: #7170ff;
+      --color-accent-hover: #828fff;
+      --color-accent-tint: #18182f;
+      --color-indigo: #5e6ad2;
+      --color-line-primary: #37393a;
+      --color-line-secondary: #202122;
+      --shadow-low: 0px 2px 4px rgba(0, 0, 0, 0.1);
+      --shadow-medium: 0px 4px 24px rgba(0, 0, 0, 0.2);
+      --shadow-high: 0px 7px 32px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(11, 11, 11, 0.8);
+      --header-border: rgba(255, 255, 255, 0.08);
+      --font-regular: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html, body {
+      background: var(--color-bg-primary);
+      font-family: var(--font-regular);
+      color: var(--color-text-primary);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      margin: 0;
+      line-height: 1.5;
+      font-size: var(--text-regular-size);
+      letter-spacing: var(--text-regular-letter-spacing);
+      color-scheme: dark;
+      font-feature-settings: "cv01", "ss03";
+      overflow-x: hidden;
+    }
+
+    * { box-sizing: border-box; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-height);
+      background: var(--header-bg);
+      backdrop-filter: blur(var(--header-blur));
+      -webkit-backdrop-filter: blur(var(--header-blur));
+      border-bottom: 1px solid var(--header-border);
+    }
+
+    .nav-inner {
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      padding: 0 var(--homepage-outer-padding);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo img { height: 26px; display: block; }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-tertiary);
+      padding: 6px 14px;
+      font-weight: var(--font-weight-medium);
+      letter-spacing: -0.01em;
+      transition: color var(--speed-regularTransition) var(--ease-out-quint);
+    }
+
+    .nav-links a:hover { color: var(--color-text-primary); }
+    .nav-links a.active { color: var(--color-text-primary); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn-nav-ghost {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-tertiary);
+      padding: 6px 12px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color .2s;
+      font-weight: var(--font-weight-medium);
+    }
+
+    .btn-nav-ghost:hover { color: var(--color-text-primary); }
+
+    .btn-brand {
+      background: var(--color-brand-bg);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-6);
+      padding: 7px 16px;
+      font-size: var(--text-mini-size);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background .2s;
+      font-family: var(--font-regular);
+    }
+
+    .btn-brand:hover { background: var(--color-accent); }
+
+    .btn-brand-lg {
+      background: var(--color-brand-bg);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-8);
+      padding: 11px 22px;
+      font-size: var(--text-small-size);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s;
+      font-family: var(--font-regular);
+    }
+
+    .btn-brand-lg:hover { background: var(--color-accent); }
+
+    .btn-outline-lg {
+      background: transparent;
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-secondary);
+      border-radius: var(--radius-8);
+      padding: 11px 22px;
+      font-size: var(--text-small-size);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color .2s;
+      font-family: var(--font-regular);
+    }
+
+    .btn-outline-lg:hover { border-color: var(--color-border-tertiary); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 80px var(--homepage-outer-padding) 64px;
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+    }
+
+    .hero-eyebrow {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 4.5rem;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.0;
+      letter-spacing: -0.022em;
+      color: var(--color-text-primary);
+      max-width: 840px;
+      margin: 0 0 24px;
+    }
+
+    .hero-sub {
+      font-size: 1.0625rem;
+      color: var(--color-text-tertiary);
+      max-width: 520px;
+      line-height: 1.65;
+      margin: 0 0 36px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-ctas { display: flex; gap: 12px; margin-bottom: 56px; }
+
+    /* ── STATS HERO ── */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-12);
+      overflow: hidden;
+    }
+
+    .hero-stat-item {
+      padding: 24px 28px;
+      border-right: 1px solid var(--color-border-primary);
+    }
+
+    .hero-stat-item:last-child { border-right: none; }
+
+    .hero-stat-n {
+      font-size: 2.25rem;
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -0.03em;
+      color: var(--color-text-primary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .hero-stat-l {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      line-height: 1.4;
+    }
+
+    /* ── SECTION DIVIDERS / LAYOUT ── */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--color-border-primary);
+      margin: 0;
+    }
+
+    .wrap {
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      padding: 0 var(--homepage-outer-padding);
+    }
+
+    /* ── FEAT SECTION (2-col) ── */
+    .feat-section {
+      padding: 96px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 80px;
+      align-items: start;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .feat-h2 {
+      font-size: var(--title-6-size);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--title-6-line-height);
+      letter-spacing: var(--title-6-letter-spacing);
+      color: var(--color-text-primary);
+      margin: 0 0 16px;
+    }
+
+    .feat-eyebrow {
+      font-size: var(--text-mini-size);
+      color: var(--color-indigo);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: 12px;
+    }
+
+    .feat-p {
+      font-size: var(--text-regular-size);
+      color: var(--color-text-tertiary);
+      line-height: 1.7;
+      margin: 0 0 32px;
+      letter-spacing: var(--text-regular-letter-spacing);
+      max-width: 360px;
+    }
+
+    .feat-cta {
+      font-size: var(--text-small-size);
+      color: var(--color-link-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: var(--font-weight-medium);
+      transition: color .2s;
+    }
+
+    .feat-cta:hover { color: #fff; }
+
+    .feat-card {
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-12);
+      box-shadow: var(--shadow-medium);
+      overflow: hidden;
+    }
+
+    .feat-card-header {
+      background: var(--color-bg-secondary);
+      border-bottom: 1px solid var(--color-border-primary);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feat-card-title {
+      font-size: 11px;
+      color: var(--color-text-quaternary);
+      margin-left: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .fdot { width: 10px; height: 10px; border-radius: 50%; }
+    .fd-r { background: #3a2020; }
+    .fd-y { background: #3a3020; }
+    .fd-g { background: #1e3a20; }
+
+    /* ── SERVICE CARDS GRID ── */
+    .services-section {
+      padding: 80px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .services-header {
+      margin-bottom: 48px;
+    }
+
+    .section-h2 {
+      font-size: var(--title-5-size);
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--title-5-letter-spacing);
+      line-height: var(--title-5-line-height);
+      color: var(--color-text-primary);
+      margin: 0 0 8px;
+    }
+
+    .section-sub {
+      font-size: var(--text-regular-size);
+      color: var(--color-text-tertiary);
+      max-width: 540px;
+      line-height: 1.65;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .service-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-12);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .2s;
+    }
+
+    .service-card:hover {
+      border-color: var(--color-border-secondary);
+    }
+
+    .service-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-8);
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .service-name {
+      font-size: var(--text-small-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .service-desc {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-tertiary);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .service-tag {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: var(--radius-4);
+      background: var(--color-bg-panel);
+      color: var(--color-text-quaternary);
+      border: 1px solid var(--color-border-primary);
+    }
+
+    /* ── SUB-STRIP ── */
+    .sub-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding: 0 var(--homepage-outer-padding) 48px;
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+    }
+
+    .sub-item { display: flex; gap: 10px; align-items: flex-start; }
+
+    .sub-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-6);
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .sub-title {
+      font-size: var(--text-mini-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .sub-desc {
+      font-size: 12px;
+      color: var(--color-text-quaternary);
+      line-height: 1.4;
+    }
+
+    /* ── PROCESS SECTION ── */
+    .process-section {
+      padding: 96px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 48px;
+      position: relative;
+    }
+
+    .process-step {
+      padding: 0 24px 0 0;
+      position: relative;
+    }
+
+    .process-step:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 18px;
+      right: 0;
+      width: calc(100% - 36px);
+      height: 1px;
+      background: var(--color-border-primary);
+      left: 36px;
+    }
+
+    .process-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-indigo);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-title {
+      font-size: var(--text-small-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: 8px;
+    }
+
+    .process-desc {
+      font-size: 12px;
+      color: var(--color-text-quaternary);
+      line-height: 1.6;
+    }
+
+    /* ── PRICING ── */
+    .pricing-section {
+      padding: 96px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .pricing-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-12);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--color-indigo);
+      background: var(--color-bg-secondary);
+      position: relative;
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -1px;
+      left: 28px;
+      font-size: 10px;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: var(--color-indigo);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 0 0 var(--radius-4) var(--radius-4);
+    }
+
+    .pricing-tier {
+      font-size: 10px;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--color-indigo);
+      margin-bottom: 8px;
+    }
+
+    .pricing-name {
+      font-size: var(--title-4-size);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: var(--title-4-letter-spacing);
+      color: var(--color-text-primary);
+      margin-bottom: 8px;
+    }
+
+    .pricing-price {
+      font-size: var(--title-5-size);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -0.03em;
+      color: var(--color-text-primary);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .pricing-price-sub {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      margin-bottom: 20px;
+    }
+
+    .pricing-desc {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-tertiary);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .pricing-divider {
+      border: none;
+      border-top: 1px solid var(--color-border-primary);
+      margin: 0 0 20px;
+    }
+
+    .pricing-items {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .pricing-items li {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-tertiary);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .pricing-items li::before {
+      content: "✓";
+      color: var(--color-indigo);
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testi-section {
+      padding: 96px var(--homepage-outer-padding) 96px;
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .testi-header { margin-bottom: 48px; }
+
+    .testi-h2 {
+      font-size: var(--title-5-size);
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--title-5-letter-spacing);
+      line-height: var(--title-5-line-height);
+      color: var(--color-text-primary);
+      margin: 0 0 8px;
+    }
+
+    .testi-sub {
+      font-size: var(--text-regular-size);
+      color: var(--color-text-tertiary);
+    }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .testi-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-12);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .testi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: var(--radius-4);
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .testi-badge-cliente {
+      background: rgba(0, 184, 204, .1);
+      color: #00c8de;
+      border: 1px solid rgba(0, 184, 204, .2);
+    }
+
+    .testi-badge-aluno {
+      background: rgba(94, 106, 210, .12);
+      color: var(--color-accent);
+      border: 1px solid rgba(94, 106, 210, .2);
+    }
+
+    .testi-highlight {
+      font-size: var(--text-mini-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: 8px;
+    }
+
+    .testi-q {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-tertiary);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .testi-author { display: flex; align-items: center; gap: 10px; }
+
+    .testi-av {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--color-border-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-tertiary);
+      flex-shrink: 0;
+      letter-spacing: .02em;
+    }
+
+    .testi-name {
+      font-size: 12px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+    }
+
+    .testi-role {
+      font-size: 11px;
+      color: var(--color-text-quaternary);
+    }
+
+    /* ── WHO IT'S FOR ── */
+    .personas-section {
+      padding: 64px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .personas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 32px;
+    }
+
+    .persona-item {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-8);
+      padding: 16px;
+    }
+
+    .persona-icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .persona-name {
+      font-size: var(--text-mini-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .persona-desc {
+      font-size: 11px;
+      color: var(--color-text-quaternary);
+      line-height: 1.5;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 80px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      text-align: center;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .cta-h2 {
+      font-size: var(--title-6-size);
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--title-6-letter-spacing);
+      color: var(--color-text-primary);
+      margin: 0 0 16px;
+      line-height: var(--title-6-line-height);
+    }
+
+    .cta-sub {
+      font-size: var(--text-regular-size);
+      color: var(--color-text-tertiary);
+      max-width: 500px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .cta-trust { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+
+    .cta-trust-item {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cta-trust-item::before {
+      content: "✓";
+      color: var(--color-indigo);
+      font-size: 11px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--color-bg-primary);
+      border-top: 1px solid var(--color-border-primary);
+      padding: 60px var(--homepage-outer-padding) 32px;
+      max-width: 100%;
+    }
+
+    .footer-inner { max-width: var(--homepage-max-width); margin: 0 auto; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-tagline {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      margin-top: 14px;
+      line-height: 1.65;
+    }
+
+    .footer-col-h {
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-secondary);
+      margin-bottom: 14px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--color-text-primary); }
+
+    .footer-bot {
+      border-top: 1px solid var(--color-border-primary);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bot-p { font-size: 12px; color: var(--color-text-quaternary); }
+
+    .footer-socials { display: flex; gap: 16px; }
+
+    .footer-socials a {
+      font-size: 12px;
+      color: var(--color-text-quaternary);
+      transition: color .2s;
+    }
+
+    .footer-socials a:hover { color: var(--color-text-primary); }
+
+    /* ── PATH ITEMS ── */
+    .path-items {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .path-items li {
+      font-size: var(--text-small-size);
+      color: var(--color-text-tertiary);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .path-items li::before {
+      content: "→";
+      color: var(--color-indigo);
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo-xpiria.png" alt="XPIRIA">
+      </a>
+      <ul class="nav-links">
+        <li><a href="services.html" class="active">Serviços</a></li>
+        <li><a href="index.html#aprender">Aprenda</a></li>
+        <li><a href="index.html#mentores">Quem Somos</a></li>
+        <li><a href="index.html#resultados">Resultados</a></li>
+        <li><a href="https://xpiria.dev/blog">Blog</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="btn-nav-ghost">Entrar</span>
+        <a href="https://wa.me/5541985037379" class="btn-brand">Fale Conosco</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="hero" id="hero">
+    <p class="hero-eyebrow">Serviços XPIRIA</p>
+    <h1>Automação e IA que transforma o seu negócio</h1>
+    <p class="hero-sub">Soluções completas de IA, automação e desenvolvimento — entregues em semanas, com resultado desde a primeira semana.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5541985037379" class="btn-brand-lg">Quero uma Solução →</a>
+      <a href="https://wa.me/5541985037379" class="btn-outline-lg">Falar com Especialista</a>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="hero-stats">
+      <div class="hero-stat-item">
+        <div class="hero-stat-n">50+</div>
+        <div class="hero-stat-l">Projetos entregues</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-n">80%</div>
+        <div class="hero-stat-l">Redução de tarefas manuais</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-n">2 sem.</div>
+        <div class="hero-stat-l">Prazo médio de entrega</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-n">+20</div>
+        <div class="hero-stat-l">Anos de experiência</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LEAD GENERATION SYSTEMS ── -->
+  <div class="feat-section" id="lead-gen">
+    <div class="feat-text">
+      <p class="feat-eyebrow">Geração de Leads</p>
+      <h2 class="feat-h2">Sistemas que geram e qualificam clientes</h2>
+      <p class="feat-p">Automatize toda a jornada de aquisição — do primeiro contato até o lead qualificado no CRM — sem intervenção humana.</p>
+      <a href="https://wa.me/5541985037379" class="feat-cta">Quero este sistema →</a>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-header">
+        <div class="fdot fd-r"></div>
+        <div class="fdot fd-y"></div>
+        <div class="fdot fd-g"></div>
+        <span class="feat-card-title">Pipeline de Captação Automatizada</span>
+      </div>
+      <div style="padding: 20px; display: flex; flex-direction: column; gap: 10px;">
+        <!-- Lead flow row -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+          <div style="background: var(--color-bg-quaternary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 12px; text-align: center;">
+            <div style="font-size: 18px; margin-bottom: 4px;">📧</div>
+            <div style="font-size: 11px; color: var(--color-text-tertiary); font-weight: 590;">Cold Email</div>
+            <div style="font-size: 10px; color: var(--color-text-quaternary); margin-top: 2px;">IA personaliza</div>
+          </div>
+          <div style="background: var(--color-bg-quaternary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 12px; text-align: center;">
+            <div style="font-size: 18px; margin-bottom: 4px;">💬</div>
+            <div style="font-size: 11px; color: var(--color-text-tertiary); font-weight: 590;">WhatsApp</div>
+            <div style="font-size: 10px; color: var(--color-text-quaternary); margin-top: 2px;">Resposta auto</div>
+          </div>
+          <div style="background: var(--color-bg-quaternary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 12px; text-align: center;">
+            <div style="font-size: 18px; margin-bottom: 4px;">🔍</div>
+            <div style="font-size: 11px; color: var(--color-text-tertiary); font-weight: 590;">Qualificação</div>
+            <div style="font-size: 10px; color: var(--color-text-quaternary); margin-top: 2px;">Score por IA</div>
+          </div>
+          <div style="background: rgba(94, 106, 210, .08); border: 1px solid rgba(94, 106, 210, .25); border-radius: var(--radius-8); padding: 12px; text-align: center;">
+            <div style="font-size: 18px; margin-bottom: 4px;">📊</div>
+            <div style="font-size: 11px; color: var(--color-indigo); font-weight: 590;">CRM</div>
+            <div style="font-size: 10px; color: var(--color-text-quaternary); margin-top: 2px;">Entrada auto</div>
+          </div>
+        </div>
+        <!-- Metrics strip -->
+        <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 14px; display: flex; gap: 24px;">
+          <div>
+            <div style="font-size: 20px; font-weight: 680; color: var(--color-text-primary); letter-spacing: -.02em; line-height: 1;">412</div>
+            <div style="font-size: 10px; color: var(--color-text-quaternary); margin-top: 2px;">leads este mês</div>
+          </div>
+          <div>
+            <div style="font-size: 20px; font-weight: 680; color: hsl(152,38%,60%); letter-spacing: -.02em; line-height: 1;">↑ 78%</div>
+            <div style="font-size: 10px; color: var(--color-text-quaternary); margin-top: 2px;">taxa de abertura</div>
+          </div>
+          <div>
+            <div style="font-size: 20px; font-weight: 680; color: var(--color-text-primary); letter-spacing: -.02em; line-height: 1;">24/7</div>
+            <div style="font-size: 10px; color: var(--color-text-quaternary); margin-top: 2px;">operação contínua</div>
+          </div>
+        </div>
+        <!-- Items -->
+        <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 4px;">
+          <div style="font-size: 12px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 8px;">
+            <span style="color: var(--color-indigo); font-size: 10px;">✓</span>Sequências de cold email personalizadas por IA
+          </div>
+          <div style="font-size: 12px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 8px;">
+            <span style="color: var(--color-indigo); font-size: 10px;">✓</span>Chatbot de pré-qualificação via WhatsApp
+          </div>
+          <div style="font-size: 12px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 8px;">
+            <span style="color: var(--color-indigo); font-size: 10px;">✓</span>Score automático de leads e entrada no CRM
+          </div>
+          <div style="font-size: 12px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 8px;">
+            <span style="color: var(--color-indigo); font-size: 10px;">✓</span>Conteúdo gerado por IA para redes sociais
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-strip">
+    <div class="sub-item">
+      <div class="sub-icon">📧</div>
+      <div>
+        <div class="sub-title">AI Cold Email</div>
+        <div class="sub-desc">Mensagens hiperpersonalizadas em escala</div>
+      </div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-icon">📋</div>
+      <div>
+        <div class="sub-title">Application Systems</div>
+        <div class="sub-desc">Formulários inteligentes e triagem automática</div>
+      </div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-icon">📣</div>
+      <div>
+        <div class="sub-title">Content Systems</div>
+        <div class="sub-desc">Conteúdo e distribuição multicanal automatizados</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROJECT MANAGEMENT SYSTEMS ── -->
+  <div class="feat-section" id="project-mgmt">
+    <div class="feat-text">
+      <p class="feat-eyebrow">Gestão de Projetos</p>
+      <h2 class="feat-h2">Operações que rodam sem você</h2>
+      <p class="feat-p">Da entrega ao onboarding — cada etapa do seu processo automatizada. Sua equipe foca no que importa, não em tarefas repetitivas.</p>
+      <a href="https://wa.me/5541985037379" class="feat-cta">Quero este sistema →</a>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-header">
+        <div class="fdot fd-r"></div>
+        <div class="fdot fd-y"></div>
+        <div class="fdot fd-g"></div>
+        <span class="feat-card-title">Dashboard de Operações</span>
+      </div>
+      <div style="padding: 20px;">
+        <!-- Status items -->
+        <div style="display: flex; flex-direction: column; gap: 0;">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--radius-6); background: var(--color-border-primary);">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: hsl(152,38%,60%); flex-shrink: 0;"></div>
+            <span style="font-size: 12px; color: var(--color-text-secondary); flex: 1;">Onboarding de novo cliente — Documentos enviados</span>
+            <span style="font-size: 10px; background: rgba(107,229,107,.08); color: hsl(152,38%,60%); border: 1px solid rgba(107,229,107,.15); border-radius: 4px; padding: 1px 7px;">Concluído</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--radius-6);">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: #f0bf00; flex-shrink: 0;"></div>
+            <span style="font-size: 12px; color: var(--color-text-secondary); flex: 1;">Relatório semanal — Gerando automaticamente</span>
+            <span style="font-size: 10px; background: rgba(240,191,0,.08); color: #f0bf00; border: 1px solid rgba(240,191,0,.15); border-radius: 4px; padding: 1px 7px;">Em andamento</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--radius-6);">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: hsl(152,38%,60%); flex-shrink: 0;"></div>
+            <span style="font-size: 12px; color: var(--color-text-secondary); flex: 1;">Tarefas do Sprint — Criadas e atribuídas via IA</span>
+            <span style="font-size: 10px; background: rgba(107,229,107,.08); color: hsl(152,38%,60%); border: 1px solid rgba(107,229,107,.15); border-radius: 4px; padding: 1px 7px;">Concluído</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--radius-6);">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--color-border-secondary); flex-shrink: 0;"></div>
+            <span style="font-size: 12px; color: var(--color-text-tertiary); flex: 1;">Entrega de milestone — Notificação agendada</span>
+            <span style="font-size: 10px; background: var(--color-bg-panel); color: var(--color-text-quaternary); border: 1px solid var(--color-border-primary); border-radius: 4px; padding: 1px 7px;">Agendado</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: var(--radius-6);">
+            <div style="width: 8px; height: 8px; border-radius: 50%; background: hsl(152,38%,60%); flex-shrink: 0;"></div>
+            <span style="font-size: 12px; color: var(--color-text-secondary); flex: 1;">Atualização de status no CRM — Sincronizado</span>
+            <span style="font-size: 10px; background: rgba(107,229,107,.08); color: hsl(152,38%,60%); border: 1px solid rgba(107,229,107,.15); border-radius: 4px; padding: 1px 7px;">Concluído</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-strip">
+    <div class="sub-item">
+      <div class="sub-icon">🚀</div>
+      <div>
+        <div class="sub-title">Automated Fulfillment</div>
+        <div class="sub-desc">Entrega automática de materiais e acessos</div>
+      </div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-icon">🤝</div>
+      <div>
+        <div class="sub-title">Onboarding Systems</div>
+        <div class="sub-desc">Jornada de integração sem atrito para clientes</div>
+      </div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-icon">📅</div>
+      <div>
+        <div class="sub-title">PM Workflows</div>
+        <div class="sub-desc">Sprints, tarefas e relatórios automatizados</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HIRING SYSTEMS ── -->
+  <div class="feat-section" id="hiring">
+    <div class="feat-text">
+      <p class="feat-eyebrow">Sistemas de Contratação</p>
+      <h2 class="feat-h2">Contrate os melhores, mais rápido</h2>
+      <p class="feat-p">Automatize o processo seletivo do início ao fim. IA analisa candidatos, pontua perfis e conduz testes — você decide apenas os finalistas.</p>
+      <a href="https://wa.me/5541985037379" class="feat-cta">Quero este sistema →</a>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-header">
+        <div class="fdot fd-r"></div>
+        <div class="fdot fd-y"></div>
+        <div class="fdot fd-g"></div>
+        <span class="feat-card-title">Pipeline de Seleção — IA Score</span>
+      </div>
+      <div style="padding: 20px;">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+          <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 14px;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-quaternary); margin-bottom: 8px;">Candidatos recebidos</div>
+            <div style="font-size: 28px; font-weight: 680; color: var(--color-text-primary); letter-spacing: -.03em; line-height: 1;">147</div>
+            <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px;">esta semana</div>
+          </div>
+          <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 14px;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-quaternary); margin-bottom: 8px;">Qualificados por IA</div>
+            <div style="font-size: 28px; font-weight: 680; color: hsl(152,38%,60%); letter-spacing: -.03em; line-height: 1;">12</div>
+            <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px;">para entrevista</div>
+          </div>
+        </div>
+        <!-- Candidates list -->
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--color-bg-quaternary); border-radius: var(--radius-6);">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--color-indigo); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 680; color: #fff; flex-shrink: 0;">MF</div>
+            <span style="font-size: 12px; color: var(--color-text-secondary); flex: 1;">Marina Fonseca — Dev N8N</span>
+            <span style="font-size: 10px; font-weight: 590; color: hsl(152,38%,60%);">Score 94</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-6);">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--color-border-secondary); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 680; color: var(--color-text-tertiary); flex-shrink: 0;">RC</div>
+            <span style="font-size: 12px; color: var(--color-text-tertiary); flex: 1;">Rafael Costa — Prompt Engineer</span>
+            <span style="font-size: 10px; font-weight: 590; color: #f0bf00;">Score 87</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius-6);">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--color-border-secondary); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 680; color: var(--color-text-tertiary); flex-shrink: 0;">AL</div>
+            <span style="font-size: 12px; color: var(--color-text-tertiary); flex: 1;">Ana Lima — Analista de IA</span>
+            <span style="font-size: 10px; font-weight: 590; color: var(--color-text-quaternary);">Score 72</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-strip">
+    <div class="sub-item">
+      <div class="sub-icon">📥</div>
+      <div>
+        <div class="sub-title">Intake Systems</div>
+        <div class="sub-desc">Captação e triagem inicial automatizada</div>
+      </div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-icon">🤖</div>
+      <div>
+        <div class="sub-title">AI Scoring</div>
+        <div class="sub-desc">Pontuação e ranking de candidatos por IA</div>
+      </div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-icon">🧪</div>
+      <div>
+        <div class="sub-title">Trial Processes</div>
+        <div class="sub-desc">Testes práticos automatizados e avaliação</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SALES ADMINISTRATION ── -->
+  <div class="feat-section" id="sales-admin">
+    <div class="feat-text">
+      <p class="feat-eyebrow">Administração de Vendas</p>
+      <h2 class="feat-h2">CRM e vendas no piloto automático</h2>
+      <p class="feat-p">Do follow-up ao fechamento, cada etapa da venda orquestrada por IA. Nunca perca um lead quente por falta de acompanhamento.</p>
+      <a href="https://wa.me/5541985037379" class="feat-cta">Quero este sistema →</a>
+    </div>
+    <div class="feat-card">
+      <div class="feat-card-header">
+        <div class="fdot fd-r"></div>
+        <div class="fdot fd-y"></div>
+        <div class="fdot fd-g"></div>
+        <span class="feat-card-title">CRM Inteligente — Funil de Vendas</span>
+      </div>
+      <div style="padding: 20px;">
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px;">
+          <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 12px;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-quaternary); margin-bottom: 8px;">Prospecção</div>
+            <div style="font-size: 22px; font-weight: 680; letter-spacing: -.02em; color: var(--color-text-primary);">87</div>
+            <div style="width: 100%; height: 3px; background: var(--color-indigo); border-radius: 2px; margin-top: 8px; opacity: .6;"></div>
+          </div>
+          <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 12px;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-quaternary); margin-bottom: 8px;">Proposta</div>
+            <div style="font-size: 22px; font-weight: 680; letter-spacing: -.02em; color: var(--color-text-primary);">34</div>
+            <div style="width: 100%; height: 3px; background: #f0bf00; border-radius: 2px; margin-top: 8px; opacity: .6;"></div>
+          </div>
+          <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 12px;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-text-quaternary); margin-bottom: 8px;">Negociação</div>
+            <div style="font-size: 22px; font-weight: 680; letter-spacing: -.02em; color: var(--color-text-primary);">18</div>
+            <div style="width: 100%; height: 3px; background: hsl(30,80%,55%); border-radius: 2px; margin-top: 8px; opacity: .6;"></div>
+          </div>
+          <div style="background: rgba(94,106,210,.06); border: 1px solid rgba(94,106,210,.25); border-radius: var(--radius-8); padding: 12px;">
+            <div style="font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--color-indigo); margin-bottom: 8px;">Fechados</div>
+            <div style="font-size: 22px; font-weight: 680; letter-spacing: -.02em; color: hsl(152,38%,60%);">9</div>
+            <div style="width: 100%; height: 3px; background: hsl(152,38%,60%); border-radius: 2px; margin-top: 8px;"></div>
+          </div>
+        </div>
+        <!-- Auto actions -->
+        <div style="background: var(--color-bg-secondary); border: 1px solid var(--color-border-primary); border-radius: var(--radius-8); padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <div style="font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--color-text-quaternary); margin-bottom: 4px;">Ações Automáticas em Andamento</div>
+          <div style="font-size: 12px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 8px;"><span style="color: hsl(152,38%,60%); font-size: 10px;">●</span>Proposta gerada por IA para Rafael A.</div>
+          <div style="font-size: 12px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 8px;"><span style="color: #f0bf00; font-size: 10px;">●</span>Follow-up agendado — 3 leads sem resposta</div>
+          <div style="font-size: 12px; color: var(--color-text-tertiary); display: flex; align-items: center; gap: 8px;"><span style="color: hsl(152,38%,60%); font-size: 10px;">●</span>Contrato enviado via DocuSign para assinar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sub-strip">
+    <div class="sub-item">
+      <div class="sub-icon">📊</div>
+      <div>
+        <div class="sub-title">Custom CRMs</div>
+        <div class="sub-desc">Pipelines e dashboards feitos para o seu processo</div>
+      </div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-icon">⚡</div>
+      <div>
+        <div class="sub-title">AI Asset Generators</div>
+        <div class="sub-desc">Propostas, contratos e emails gerados por IA</div>
+      </div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-icon">🔄</div>
+      <div>
+        <div class="sub-title">Nurture Systems</div>
+        <div class="sub-desc">Sequências automáticas de nutrição e reengajamento</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ALL SERVICES GRID ── -->
+  <div class="services-section" id="todos-servicos">
+    <div class="services-header">
+      <p style="font-size: var(--text-mini-size); color: var(--color-indigo); letter-spacing: .08em; text-transform: uppercase; font-weight: var(--font-weight-semibold); margin-bottom: 12px;">Catálogo Completo</p>
+      <h2 class="section-h2">Todos os Serviços</h2>
+      <p class="section-sub">Do chatbot ao sistema completo — cada solução construída sob medida para o seu negócio.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <div class="service-name">Chatbots com IA</div>
+        <p class="service-desc">Atendimento automatizado 24/7 via WhatsApp, Telegram e web. Integrado a CRM, calendário e sistemas internos. Treinado com sua base de conhecimento.</p>
+        <div class="service-tags">
+          <span class="service-tag">WhatsApp</span>
+          <span class="service-tag">Claude AI</span>
+          <span class="service-tag">N8N</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📈</div>
+        <div class="service-name">CRM Inteligente</div>
+        <p class="service-desc">Pipeline de vendas personalizado com automação de follow-up, qualificação de leads por IA e dashboards em tempo real. Integra com suas ferramentas atuais.</p>
+        <div class="service-tags">
+          <span class="service-tag">Make</span>
+          <span class="service-tag">Supabase</span>
+          <span class="service-tag">Zapier</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <div class="service-name">Automações N8N</div>
+        <p class="service-desc">Workflows visuais que conectam qualquer ferramenta. Elimine tarefas manuais e repetitivas — do disparo de emails à atualização automática de planilhas.</p>
+        <div class="service-tags">
+          <span class="service-tag">N8N</span>
+          <span class="service-tag">APIs</span>
+          <span class="service-tag">Webhooks</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <div class="service-name">Dashboards & Analytics</div>
+        <p class="service-desc">Painéis executivos com métricas em tempo real. Relatórios automáticos, alertas inteligentes e visualizações que facilitam decisões rápidas.</p>
+        <div class="service-tags">
+          <span class="service-tag">Supabase</span>
+          <span class="service-tag">SQL</span>
+          <span class="service-tag">Real-time</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔗</div>
+        <div class="service-name">Integrações & APIs</div>
+        <p class="service-desc">Conecte sistemas legados, ERPs, plataformas de e-commerce e ferramentas de gestão. Sincronização bidirecional de dados sem conflitos.</p>
+        <div class="service-tags">
+          <span class="service-tag">REST API</span>
+          <span class="service-tag">Webhooks</span>
+          <span class="service-tag">OAuth</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💰</div>
+        <div class="service-name">Cobrança Automatizada</div>
+        <p class="service-desc">Régua de cobrança multicanal (WhatsApp + email) com mensagens personalizadas por IA. Redução de inadimplência e recuperação automática de clientes.</p>
+        <div class="service-tags">
+          <span class="service-tag">WhatsApp</span>
+          <span class="service-tag">Email</span>
+          <span class="service-tag">IA</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <div class="service-name">Sistemas Web & Apps</div>
+        <p class="service-desc">Plataformas customizadas, portais de clientes, sistemas de gestão e aplicativos móveis. Arquitetura moderna, escalável e de fácil manutenção.</p>
+        <div class="service-tags">
+          <span class="service-tag">React</span>
+          <span class="service-tag">Node.js</span>
+          <span class="service-tag">Mobile</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <div class="service-name">Agentes de IA</div>
+        <p class="service-desc">Agentes autônomos que executam tarefas complexas: pesquisa, análise, geração de conteúdo e tomada de decisão. Integrados a qualquer fluxo de trabalho.</p>
+        <div class="service-tags">
+          <span class="service-tag">OpenAI</span>
+          <span class="service-tag">Claude</span>
+          <span class="service-tag">Gemini</span>
+        </div>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🏢</div>
+        <div class="service-name">E-commerce & Plataformas</div>
+        <p class="service-desc">Lojas virtuais com recomendação por IA, automação de estoque, atendimento robotizado e campanhas personalizadas. Tecnologia para Tramontina e Berlanda.</p>
+        <div class="service-tags">
+          <span class="service-tag">VTEX</span>
+          <span class="service-tag">Shopify</span>
+          <span class="service-tag">IA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── WHO IT'S FOR ── */
+  <div class="personas-section" id="para-quem">
+    <p style="font-size: var(--text-mini-size); color: var(--color-indigo); letter-spacing: .08em; text-transform: uppercase; font-weight: var(--font-weight-semibold); margin-bottom: 12px;">Para Quem é</p>
+    <h2 class="section-h2" style="font-size: var(--title-4-size); margin-bottom: 8px;">Ideal para times e líderes que buscam escala</h2>
+    <p style="font-size: var(--text-regular-size); color: var(--color-text-tertiary); margin-bottom: 0;">Se você se identifica com algum desses perfis, a XPIRIA foi construída para você.</p>
+    <div class="personas-grid">
+      <div class="persona-item">
+        <div class="persona-icon">🚀</div>
+        <div class="persona-name">Founders & CEOs</div>
+        <div class="persona-desc">Que precisam escalar sem contratar mais pessoas</div>
+      </div>
+      <div class="persona-item">
+        <div class="persona-icon">⚙️</div>
+        <div class="persona-name">Ops & RevOps</div>
+        <div class="persona-desc">Que querem eliminar gargalos e processos manuais</div>
+      </div>
+      <div class="persona-item">
+        <div class="persona-icon">📣</div>
+        <div class="persona-name">Times de Marketing</div>
+        <div class="persona-desc">Que precisam de geração de leads em escala</div>
+      </div>
+      <div class="persona-item">
+        <div class="persona-icon">💼</div>
+        <div class="persona-name">Times de Vendas</div>
+        <div class="persona-desc">Que querem CRM inteligente e follow-up automático</div>
+      </div>
+      <div class="persona-item">
+        <div class="persona-icon">🏥</div>
+        <div class="persona-name">Clínicas & Saúde</div>
+        <div class="persona-desc">Agendamentos e atendimento automatizado 24/7</div>
+      </div>
+      <div class="persona-item">
+        <div class="persona-icon">🛒</div>
+        <div class="persona-name">E-commerce</div>
+        <div class="persona-desc">Automação de pedidos, SAC e recuperação de carrinho</div>
+      </div>
+      <div class="persona-item">
+        <div class="persona-icon">🏠</div>
+        <div class="persona-name">Imobiliárias</div>
+        <div class="persona-desc">Qualificação de leads e atendimento inteligente</div>
+      </div>
+      <div class="persona-item">
+        <div class="persona-icon">🎓</div>
+        <div class="persona-name">Infoprodutores</div>
+        <div class="persona-desc">Funis, onboarding e suporte a alunos automatizado</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TESTIMONIALS ── -->
+  <div class="testi-section" id="resultados">
+    <div class="testi-header">
+      <h2 class="testi-h2">Resultados Reais</h2>
+      <p class="testi-sub">Histórias de clientes que transformaram suas operações com a XPIRIA.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <span class="testi-badge testi-badge-cliente">Cliente</span>
+        <div class="testi-highlight">📞 70% menos chamadas</div>
+        <p class="testi-q">"A XPIRIA desenvolveu nosso sistema de atendimento com IA. Reduzimos 70% das chamadas manuais no primeiro mês."</p>
+        <div class="testi-author">
+          <div class="testi-av">CM</div>
+          <div>
+            <div class="testi-name">Carlos Mendes</div>
+            <div class="testi-role">Diretor, Clínica Premium</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-badge testi-badge-cliente">Cliente</span>
+        <div class="testi-highlight">💰 ROI em 2 meses</div>
+        <p class="testi-q">"Nosso chatbot resolve 85% das dúvidas sem intervenção humana. Investimento que se pagou em 2 meses."</p>
+        <div class="testi-author">
+          <div class="testi-av">RS</div>
+          <div>
+            <div class="testi-name">Ricardo Souza</div>
+            <div class="testi-role">CEO, Imobiliária Digital</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-badge testi-badge-cliente">Cliente</span>
+        <div class="testi-highlight">⏱️ 80% menos tempo</div>
+        <p class="testi-q">"Automatizei processos que antes tomavam 4 horas do meu dia. Hoje a equipe foca só no estratégico."</p>
+        <div class="testi-author">
+          <div class="testi-av">JS</div>
+          <div>
+            <div class="testi-name">João Silva</div>
+            <div class="testi-role">CEO, TechStartup</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PROCESS ── -->
+  <div class="process-section" id="processo">
+    <p style="font-size: var(--text-mini-size); color: var(--color-indigo); letter-spacing: .08em; text-transform: uppercase; font-weight: var(--font-weight-semibold); margin-bottom: 12px;">Como Funciona</p>
+    <h2 class="section-h2" style="font-size: var(--title-4-size); margin-bottom: 8px;">Do briefing à entrega em 4 etapas</h2>
+    <p class="section-sub">Um processo claro e transparente para que você saiba exatamente onde está cada entrega.</p>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="process-num">01</div>
+        <div class="process-title">Discovery</div>
+        <p class="process-desc">Entendemos o seu negócio, processos e gargalos. Mapeamos onde a automação gera mais impacto imediato.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">02</div>
+        <div class="process-title">Design</div>
+        <p class="process-desc">Desenhamos a arquitetura da solução, fluxos e integrações. Validamos tudo antes de escrever uma linha de código.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">03</div>
+        <div class="process-title">Build</div>
+        <p class="process-desc">Construímos a solução com atualizações semanais. Você acompanha o progresso em tempo real.</p>
+      </div>
+      <div class="process-step">
+        <div class="process-num">04</div>
+        <div class="process-title">Launch</div>
+        <p class="process-desc">Implantamos, treinamos sua equipe e garantimos 30 dias de suporte pós-entrega. Resultado garantido.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PRICING ── -->
+  <div class="pricing-section" id="planos">
+    <p style="font-size: var(--text-mini-size); color: var(--color-indigo); letter-spacing: .08em; text-transform: uppercase; font-weight: var(--font-weight-semibold); margin-bottom: 12px;">Planos</p>
+    <h2 class="section-h2" style="font-size: var(--title-4-size); margin-bottom: 8px;">Comece no passo certo para você</h2>
+    <p class="section-sub">Cada projeto é único — os planos abaixo são referências de escopo. Fale conosco para uma proposta personalizada.</p>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <div class="pricing-tier">Sistema Único</div>
+        <div class="pricing-name">Single System</div>
+        <div class="pricing-price">Sob consulta</div>
+        <div class="pricing-price-sub">Projeto único · Entrega em 2 semanas</div>
+        <p class="pricing-desc">Ideal para automatizar um processo específico ou resolver um gargalo pontual no seu negócio.</p>
+        <hr class="pricing-divider">
+        <ul class="pricing-items">
+          <li>1 automação ou agente de IA completo</li>
+          <li>Integrações necessárias incluídas</li>
+          <li>Documentação e treinamento da equipe</li>
+          <li>30 dias de suporte pós-entrega</li>
+          <li>Código-fonte e acesso total</li>
+        </ul>
+        <a href="https://wa.me/5541985037379" class="btn-outline-lg" style="justify-content: center;">Solicitar Proposta</a>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-badge">Mais Popular</div>
+        <div class="pricing-tier">Pacote de Crescimento</div>
+        <div class="pricing-name">Growth Package</div>
+        <div class="pricing-price">Sob consulta</div>
+        <div class="pricing-price-sub">Múltiplos sistemas · 4–8 semanas</div>
+        <p class="pricing-desc">Para empresas que querem transformar múltiplas áreas ao mesmo tempo e acelerar resultados.</p>
+        <hr class="pricing-divider">
+        <ul class="pricing-items">
+          <li>3 a 5 automações ou agentes de IA</li>
+          <li>CRM customizado incluído</li>
+          <li>Dashboard de métricas em tempo real</li>
+          <li>Integrações ilimitadas no escopo</li>
+          <li>Treinamento completo da equipe</li>
+          <li>60 dias de suporte pós-entrega</li>
+        </ul>
+        <a href="https://wa.me/5541985037379" class="btn-brand-lg" style="justify-content: center;">Solicitar Proposta →</a>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-tier">Parceria Contínua</div>
+        <div class="pricing-name">Retainer</div>
+        <div class="pricing-price">Sob consulta</div>
+        <div class="pricing-price-sub">Mensal · Equipe dedicada</div>
+        <p class="pricing-desc">Para empresas que precisam de evolução contínua — novos sistemas, otimizações e suporte especializado todo mês.</p>
+        <hr class="pricing-divider">
+        <ul class="pricing-items">
+          <li>Horas dedicadas mensais garantidas</li>
+          <li>Evolução contínua dos sistemas</li>
+          <li>Suporte prioritário com SLA</li>
+          <li>Reunião estratégica mensal</li>
+          <li>Acesso ao time completo da XPIRIA</li>
+          <li>Relatório mensal de resultados</li>
+        </ul>
+        <a href="https://wa.me/5541985037379" class="btn-outline-lg" style="justify-content: center;">Falar com Especialista</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <div class="cta-section">
+    <p style="font-size: var(--text-mini-size); color: var(--color-text-quaternary); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px;">Iniciar Conversa Estratégica</p>
+    <h2 class="cta-h2">Pronto para automatizar o seu negócio?</h2>
+    <p class="cta-sub">Toda transformação começa com uma conversa. Conte-nos sobre seu desafio e desenharemos a melhor solução juntos.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5541985037379" class="btn-brand-lg">Quero uma Solução Sob Medida →</a>
+      <a href="index.html#aprender" class="btn-outline-lg">Prefiro Aprender Sozinho</a>
+    </div>
+    <div class="cta-trust">
+      <span class="cta-trust-item">Sem compromisso</span>
+      <span class="cta-trust-item">Resposta em 24h</span>
+      <span class="cta-trust-item">Análise personalizada</span>
+      <span class="cta-trust-item">+50 projetos entregues</span>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/logo-xpiria.png" alt="XPIRIA" style="height:24px;">
+          <p class="footer-tagline">AI & Automação para Negócios.<br>Avenida Paulista, 1636 — Andar 15<br>São Paulo - SP, 01310-200</p>
+        </div>
+        <div>
+          <div class="footer-col-h">Serviços</div>
+          <ul class="footer-links">
+            <li><a href="#lead-gen">Geração de Leads</a></li>
+            <li><a href="#project-mgmt">Gestão de Projetos</a></li>
+            <li><a href="#hiring">Hiring Systems</a></li>
+            <li><a href="#sales-admin">Admin de Vendas</a></li>
+            <li><a href="#planos">Planos</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-h">Empresa</div>
+          <ul class="footer-links">
+            <li><a href="index.html#mentores">Quem Somos</a></li>
+            <li><a href="https://xpiria.dev/blog">Blog</a></li>
+            <li><a href="index.html#resultados">Resultados</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-h">Contato</div>
+          <ul class="footer-links">
+            <li><a href="tel:+5541985037379">(41) 9 8503-7379</a></li>
+            <li><a href="https://wa.me/5541985037379">WhatsApp</a></li>
+            <li><a href="https://instagram.com/xpiria.ai">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@xpiria-AI">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <p class="footer-bot-p">© 2024 XPIRIA · Xpiria Ai Solutions Ltda · CNPJ: 60.184.707/0001-27</p>
+        <div class="footer-socials">
+          <a href="https://xpiria.dev/termos">Termos</a>
+          <a href="https://xpiria.dev/privacidade">Privacidade</a>
+          <a href="https://instagram.com/xpiria.ai">Instagram</a>
+          <a href="https://www.youtube.com/@xpiria-AI">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
