@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XPIRIA — IA & Automação para Negócios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ── Railway CSS tokens (verbatim) ── */
+    :root {
+      --bg-oatmeal: #13111C;
+      --foreground: hsl(0, 0%, 100%);
+      --background: hsl(250, 24%, 9%);
+      --secondaryBg: hsl(250, 21%, 11%);
+      --blue-50: hsl(220, 55%, 10%);
+      --blue-100: hsl(220, 55%, 13%);
+      --blue-200: hsl(220, 62%, 25%);
+      --blue-300: hsl(220, 68%, 35%);
+      --blue-400: hsl(220, 72%, 45%);
+      --blue-500: hsl(220, 80%, 55%);
+      --blue-600: hsl(220, 80%, 65%);
+      --blue-700: hsl(220, 80%, 75%);
+      --blue-800: hsl(220, 80%, 85%);
+      --blue-900: hsl(220, 80%, 95%);
+      --cyan-50: hsl(180, 25%, 10%);
+      --cyan-100: hsl(180, 36%, 11%);
+      --cyan-200: hsl(180, 45%, 16%);
+      --cyan-300: hsl(180, 50%, 28%);
+      --cyan-400: hsl(180, 50%, 38%);
+      --cyan-500: hsl(180, 50%, 44%);
+      --cyan-600: hsl(180, 50%, 62%);
+      --gray-50: hsl(248, 21%, 13%);
+      --gray-100: hsl(246, 18%, 15%);
+      --gray-200: hsl(246, 11%, 22%);
+      --gray-300: hsl(246, 8%, 35%);
+      --gray-400: hsl(246, 7%, 45%);
+      --gray-500: hsl(246, 6%, 55%);
+      --gray-600: hsl(246, 6%, 65%);
+      --gray-700: hsl(246, 6%, 78%);
+      --gray-800: hsl(246, 6%, 87%);
+      --gray-900: hsl(246, 6%, 95%);
+      --red-600: hsl(1, 62%, 60%);
+      --green-50: hsl(152, 15%, 10%);
+      --green-200: hsl(152, 32%, 16%);
+      --green-600: hsl(152, 38%, 60%);
+      --pink-600: hsl(270, 70%, 65%);
+      --yellow-600: hsl(44, 78%, 62%);
+      --nested-canvas-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 2px 8px -2px rgba(0,0,0,0.25), 0 4px 16px -4px rgba(0,0,0,0.25);
+      --transition-easing: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+      --heroGradient: linear-gradient(327.21deg, rgba(33, 0, 75, 0.24) 3.65%, rgba(60, 0, 136, 0) 40.32%), linear-gradient(245.93deg, rgba(209, 21, 111, 0.16) 0%, rgba(209, 25, 80, 0) 36.63%), linear-gradient(147.6deg, rgba(58, 19, 255, 0) 29.79%, rgba(98, 19, 255, 0.01) 85.72%), #13111C;
+      --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --spreadShadow: 0 0 30px hsla(0,0%,30%,.25);
+    }
+    html, body { background-color: var(--bg-oatmeal); font-family: var(--font-inter); color: var(--foreground); line-height: 1.625; -webkit-font-smoothing: antialiased; margin: 0; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    a { text-decoration: none; }
+
+    /* Container */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+    /* ── NAV ── */
+    nav { position: sticky; top: 0; z-index: 100; background: var(--bg-oatmeal); border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo img { height: 28px; display: block; }
+    .nav-links { display: flex; gap: 2px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--gray-600); font-size: 14px; padding: 6px 12px; border-radius: 6px; transition: color .2s; }
+    .nav-links a:hover { color: var(--foreground); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-ghost-sm { color: var(--gray-600); font-size: 14px; padding: 6px 12px; border-radius: 6px; background: transparent; border: none; cursor: pointer; transition: color .2s; }
+    .btn-ghost-sm:hover { color: var(--foreground); }
+    .btn-pill { background: #7A3FF1; color: #fff; border: none; border-radius: 9999px; padding: 8px 18px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .2s; display: inline-flex; align-items: center; }
+    .btn-pill:hover { background: #8b50f7; }
+    .btn-pill-outline { background: transparent; color: var(--gray-700); border: 1px solid var(--gray-300); border-radius: 9999px; padding: 8px 18px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; }
+    .btn-pill-outline:hover { border-color: var(--gray-500); color: var(--foreground); }
+    .btn-pill-lg { background: #7A3FF1; color: #fff; border: none; border-radius: 9999px; padding: 14px 28px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background .2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-pill-lg:hover { background: #8b50f7; }
+    .btn-pill-outline-lg { background: transparent; color: var(--gray-700); border: 1px solid var(--gray-300); border-radius: 9999px; padding: 14px 28px; font-size: 16px; font-weight: 500; cursor: pointer; transition: all .2s; display: inline-flex; align-items: center; gap: 8px; }
+    .btn-pill-outline-lg:hover { border-color: var(--gray-500); color: var(--foreground); }
+
+    /* ── HERO ── */
+    .hero { background: var(--heroGradient); padding: 110px 0 0; text-align: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-600); border: 1px solid var(--gray-200); background: var(--gray-50); border-radius: 9999px; padding: 4px 14px; margin-bottom: 28px; }
+    .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: #7A3FF1; }
+    .hero h1 { font-size: 76px; font-weight: 900; line-height: 1.04; letter-spacing: -0.035em; color: var(--foreground); max-width: 820px; margin: 0 auto 24px; }
+    .hero-sub { font-size: 18px; color: var(--gray-600); max-width: 540px; margin: 0 auto 40px; line-height: 1.65; }
+    .hero-ctas { display: flex; gap: 12px; justify-content: center; margin-bottom: 32px; }
+    .hero-proof { display: flex; gap: 24px; justify-content: center; margin-bottom: 64px; flex-wrap: wrap; }
+    .proof-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--gray-500); }
+    .proof-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green-600); }
+
+    /* Hero mockup dashboard */
+    .hero-mockup-wrap { max-width: 1100px; margin: 0 auto; padding: 0 0; position: relative; }
+    .hero-mockup { border: 1px solid var(--gray-200); border-radius: 12px 12px 0 0; box-shadow: var(--nested-canvas-shadow); overflow: hidden; background: var(--gray-50); }
+    .mockup-topbar { background: var(--gray-100); border-bottom: 1px solid var(--gray-200); padding: 11px 16px; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot-r { background: #4a3f3f; }
+    .dot-y { background: #4a4330; }
+    .dot-g { background: #254a31; }
+    .mockup-tab { margin-left: 16px; font-size: 12px; color: var(--gray-400); background: var(--gray-200); border-radius: 4px; padding: 2px 10px; }
+    .mockup-body { display: grid; grid-template-columns: 220px 1fr; min-height: 480px; }
+    .mock-sidebar { background: var(--gray-100); border-right: 1px solid var(--gray-200); padding: 16px 0; }
+    .mock-sidebar-item { padding: 7px 16px; font-size: 12px; color: var(--gray-500); display: flex; align-items: center; gap: 8px; cursor: default; }
+    .mock-sidebar-item.active { color: var(--gray-800); background: var(--gray-200); }
+    .mock-sidebar-icon { width: 14px; height: 14px; border-radius: 3px; background: var(--gray-300); display: inline-block; }
+    .mock-sidebar-icon.purple { background: #7A3FF1; }
+    .mock-sidebar-icon.green { background: hsl(152,38%,40%); }
+    .mock-sidebar-icon.blue { background: hsl(220,80%,55%); }
+    .mock-main { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .mock-header-row { display: flex; justify-content: space-between; align-items: center; }
+    .mock-title { font-size: 14px; font-weight: 600; color: var(--gray-800); }
+    .mock-btn-sm { font-size: 11px; background: #7A3FF1; color: #fff; border: none; border-radius: 5px; padding: 4px 10px; cursor: default; }
+    .mock-chart { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 8px; height: 170px; padding: 14px; display: flex; align-items: flex-end; gap: 6px; overflow: hidden; }
+    .bar { border-radius: 3px 3px 0 0; flex: 1; background: hsl(246,11%,22%); }
+    .bar.hi { background: #7A3FF1; }
+    .bar.mid { background: hsl(270,70%,45%); }
+    .mock-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .mock-stat { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 8px; padding: 12px; }
+    .mock-stat-n { font-size: 22px; font-weight: 700; color: var(--foreground); }
+    .mock-stat-l { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+    .mock-stat-badge { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 3px; margin-top: 4px; }
+    .badge-green { background: var(--green-200); color: var(--green-600); }
+    .mock-automations { display: flex; flex-direction: column; gap: 6px; }
+    .mock-automation-row { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 6px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--gray-600); }
+    .mock-auto-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .mock-auto-dot.on { background: var(--green-600); }
+    .mock-auto-dot.off { background: var(--gray-300); }
+    .mock-auto-name { flex: 1; color: var(--gray-700); font-size: 12px; }
+    .mock-auto-badge { font-size: 10px; padding: 1px 7px; border-radius: 9999px; }
+    .ab-green { background: var(--green-50); color: var(--green-600); border: 1px solid hsl(152,32%,20%); }
+    .ab-purple { background: var(--blue-50); color: var(--pink-600); border: 1px solid hsl(270,30%,25%); }
+
+    /* ── TRUST BAR ── */
+    .trust-bar { background: var(--secondaryBg); border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); padding: 22px 0; }
+    .trust-inner { max-width: 1200px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; justify-content: center; }
+    .trust-label { font-size: 12px; color: var(--gray-400); text-transform: uppercase; letter-spacing: 0.1em; white-space: nowrap; }
+    .trust-logos { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+    .trust-logo-text { font-size: 13px; color: var(--gray-400); font-weight: 500; letter-spacing: 0.03em; }
+
+    /* ── SECTIONS ── */
+    .section-label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 12px; }
+    .feat-section { padding: 100px 0; }
+    .feat-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 64px; align-items: center; }
+    .feat-text h2 { font-size: 40px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--foreground); margin: 0 0 16px; }
+    .feat-text p { font-size: 16px; color: var(--gray-500); line-height: 1.7; margin: 0 0 24px; }
+    .feat-bullets { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 10px; }
+    .feat-bullets li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--gray-500); line-height: 1.5; }
+    .feat-bullets li::before { content: "▸"; color: var(--gray-400); font-size: 12px; margin-top: 2px; flex-shrink: 0; }
+    .learn-more { font-size: 14px; color: var(--gray-500); display: inline-flex; align-items: center; gap: 4px; transition: color .2s; }
+    .learn-more:hover { color: var(--foreground); }
+    .feat-card { border: 1px solid var(--gray-200); border-radius: 10px; overflow: hidden; box-shadow: var(--nested-canvas-shadow); background: var(--gray-50); }
+    .feat-card-header { background: var(--gray-100); border-bottom: 1px solid var(--gray-200); padding: 11px 14px; display: flex; align-items: center; gap: 6px; }
+    .feat-card-title { font-size: 11px; color: var(--gray-400); margin-left: 8px; }
+
+    /* ── STATS ── */
+    .stats-section { border-top: 1px solid var(--gray-200); border-bottom: 1px solid var(--gray-200); padding: 64px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; text-align: center; }
+    .stat-n { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; color: var(--foreground); line-height: 1; }
+    .stat-l { font-size: 14px; color: var(--gray-500); margin-top: 8px; }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 100px 0; }
+    .section-heading { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; text-align: center; margin: 0 0 12px; }
+    .section-sub { font-size: 16px; color: var(--gray-500); text-align: center; margin: 0 0 56px; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .testi-card { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 10px; padding: 22px; }
+    .testi-type { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 10px; }
+    .testi-highlight { font-size: 15px; font-weight: 600; color: var(--foreground); margin-bottom: 10px; }
+    .testi-q { font-size: 13px; color: var(--gray-500); line-height: 1.65; margin-bottom: 16px; }
+    .testi-author { display: flex; align-items: center; gap: 10px; }
+    .testi-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gray-200); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--gray-600); flex-shrink: 0; }
+    .testi-name { font-size: 12px; font-weight: 600; color: var(--gray-800); }
+    .testi-role { font-size: 11px; color: var(--gray-400); }
+
+    /* ── BEFORE/AFTER ── */
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+    .ba-card { border-radius: 10px; padding: 28px; border: 1px solid var(--gray-200); }
+    .ba-before { background: hsl(1,30%,10%); border-color: hsl(1,40%,18%); }
+    .ba-after { background: hsl(152,20%,10%); border-color: hsl(152,30%,16%); }
+    .ba-title { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 20px; }
+    .ba-before .ba-title { color: hsl(1,62%,55%); }
+    .ba-after .ba-title { color: var(--green-600); }
+    .ba-items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .ba-items li { font-size: 14px; color: var(--gray-500); display: flex; align-items: center; gap: 10px; }
+    .ba-items li::before { font-size: 14px; flex-shrink: 0; }
+    .ba-before .ba-items li::before { content: "✕"; color: hsl(1,62%,55%); }
+    .ba-after .ba-items li::before { content: "✓"; color: var(--green-600); }
+
+    /* Alt bg section */
+    .section-alt { background: linear-gradient(180deg, hsl(152,20%,8%) 0%, hsl(152,15%,9%) 100%); }
+
+    /* ── FAQ ── */
+    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 4px; }
+    .faq-item { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 8px; }
+    .faq-q { padding: 16px 20px; font-size: 14px; font-weight: 500; color: var(--gray-700); display: flex; justify-content: space-between; align-items: center; cursor: default; }
+    .faq-q::after { content: "+"; color: var(--gray-400); font-size: 18px; flex-shrink: 0; }
+
+    /* ── CTA ── */
+    .cta-section { background: var(--heroGradient); padding: 100px 0; text-align: center; }
+    .cta-section h2 { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; margin: 0 0 16px; }
+    .cta-section p { font-size: 17px; color: var(--gray-600); max-width: 500px; margin: 0 auto 40px; }
+    .cta-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .cta-badges { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+    .cta-badge { font-size: 13px; color: var(--gray-500); display: flex; align-items: center; gap: 6px; }
+    .cta-badge::before { content: "✓"; color: var(--green-600); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--bg-oatmeal); border-top: 1px solid var(--gray-200); padding: 64px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-brand-p { font-size: 13px; color: var(--gray-500); margin-top: 14px; line-height: 1.6; }
+    .footer-col h4 { font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 16px; letter-spacing: .04em; }
+    .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 13px; color: var(--gray-500); transition: color .2s; }
+    .footer-links a:hover { color: var(--gray-700); }
+    .footer-bot { border-top: 1px solid var(--gray-200); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bot p { font-size: 12px; color: var(--gray-400); }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a { font-size: 12px; color: var(--gray-400); transition: color .2s; }
+    .footer-socials a:hover { color: var(--gray-700); }
+
+    /* Founders section */
+    .founders-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .founder-card { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 10px; padding: 24px; display: flex; gap: 20px; align-items: flex-start; }
+    .founder-photo { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--gray-200); }
+    .founder-name { font-size: 16px; font-weight: 700; color: var(--foreground); }
+    .founder-role { font-size: 12px; color: #7A3FF1; font-weight: 600; margin-bottom: 8px; }
+    .founder-bullets { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+    .founder-bullets li { font-size: 12px; color: var(--gray-500); display: flex; align-items: flex-start; gap: 6px; line-height: 1.4; }
+    .founder-bullets li::before { content: "·"; color: var(--gray-400); font-size: 16px; line-height: 1; }
+    .founder-li-link { display: inline-flex; align-items: center; margin-top: 8px; gap: 4px; font-size: 12px; color: var(--blue-600); }
+
+    /* Sectors */
+    .sectors-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 40px; }
+    .sector-item { background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: 8px; padding: 14px 16px; }
+    .sector-name { font-size: 13px; font-weight: 600; color: var(--gray-800); margin-bottom: 4px; }
+    .sector-desc { font-size: 12px; color: var(--gray-400); line-height: 1.4; }
+
+    /* Path section */
+    .path-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gray-500); background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 4px; padding: 3px 10px; margin-bottom: 16px; }
+    .path-number { width: 22px; height: 22px; border-radius: 50%; background: var(--gray-200); color: var(--gray-500); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
+    .curriculum-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .cur-tag { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 5px; padding: 4px 10px; font-size: 12px; color: var(--gray-600); }
+    .pillar-list { display: flex; flex-direction: column; gap: 12px; }
+    .pillar { display: flex; gap: 10px; align-items: flex-start; }
+    .pillar-icon { width: 32px; height: 32px; border-radius: 7px; background: var(--gray-100); border: 1px solid var(--gray-200); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+    .pillar-title { font-size: 13px; font-weight: 600; color: var(--gray-800); }
+    .pillar-desc { font-size: 12px; color: var(--gray-500); line-height: 1.5; margin-top: 2px; }
+
+    /* Projects */
+    .proj-list { display: flex; flex-direction: column; gap: 10px; }
+    .proj-row { background: var(--gray-100); border: 1px solid var(--gray-200); border-radius: 7px; padding: 12px 16px; display: flex; align-items: center; gap: 12px; }
+    .proj-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .proj-name { font-size: 13px; font-weight: 600; color: var(--gray-700); flex: 1; }
+    .proj-sol { font-size: 11px; color: var(--gray-400); }
+    .proj-badge { font-size: 10px; padding: 2px 8px; border-radius: 9999px; white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <img src="assets/logo-xpiria.png" alt="XPIRIA">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#problema">Soluções</a></li>
+      <li><a href="#mentores">Quem Somos</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="https://xpiria.dev/blog">Blog</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="https://wa.me/5541985037379" class="btn-ghost-sm">Entrar</a>
+      <a href="https://wa.me/5541985037379" class="btn-pill">Fale Conosco →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-badge">
+      <span></span>
+      IA & Automação para Negócios
+    </div>
+    <h1>Automatize com IA:<br>Aprenda ou Deixe<br>com a Gente</h1>
+    <p class="hero-sub">Dois caminhos, um objetivo: eficiência e crescimento para o seu negócio com agentes de IA e automações inteligentes.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5541985037379" class="btn-pill-lg">Quero Aprender →</a>
+      <a href="https://wa.me/5541985037379" class="btn-pill-outline-lg">Preciso de uma Solução</a>
+    </div>
+    <div class="hero-proof">
+      <span class="proof-item"><span class="proof-dot"></span>+3000 pessoas treinadas</span>
+      <span class="proof-item"><span class="proof-dot"></span>+200 projetos entregues</span>
+      <span class="proof-item"><span class="proof-dot"></span>Comunidade ativa</span>
+    </div>
+  </div>
+
+  <!-- Hero Dashboard Mockup -->
+  <div class="wrap">
+    <div class="hero-mockup-wrap">
+      <div class="hero-mockup">
+        <div class="mockup-topbar">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <div class="mockup-tab">XPIRIA Dashboard</div>
+        </div>
+        <div class="mockup-body">
+          <div class="mock-sidebar">
+            <div class="mock-sidebar-item active">
+              <span class="mock-sidebar-icon purple"></span> Dashboard
+            </div>
+            <div class="mock-sidebar-item">
+              <span class="mock-sidebar-icon green"></span> Automações
+            </div>
+            <div class="mock-sidebar-item">
+              <span class="mock-sidebar-icon blue"></span> Agentes IA
+            </div>
+            <div class="mock-sidebar-item">
+              <span class="mock-sidebar-icon"></span> Integrações
+            </div>
+            <div class="mock-sidebar-item">
+              <span class="mock-sidebar-icon"></span> Analytics
+            </div>
+            <div class="mock-sidebar-item">
+              <span class="mock-sidebar-icon"></span> Relatórios
+            </div>
+          </div>
+          <div class="mock-main">
+            <div class="mock-header-row">
+              <div class="mock-title">Visão Geral — Automações Ativas</div>
+              <div class="mock-btn-sm">+ Nova Automação</div>
+            </div>
+            <div class="mock-stats-row">
+              <div class="mock-stat">
+                <div class="mock-stat-n">847</div>
+                <div class="mock-stat-l">Tarefas Automatizadas</div>
+                <div class="mock-stat-badge badge-green">↑ 43% esse mês</div>
+              </div>
+              <div class="mock-stat">
+                <div class="mock-stat-n">24/7</div>
+                <div class="mock-stat-l">Agentes em Operação</div>
+                <div class="mock-stat-badge badge-green">5 ativos agora</div>
+              </div>
+              <div class="mock-stat">
+                <div class="mock-stat-n">50%</div>
+                <div class="mock-stat-l">Economia em Custos</div>
+                <div class="mock-stat-badge badge-green">vs. processos manuais</div>
+              </div>
+            </div>
+            <div class="mock-chart">
+              <div class="bar" style="height:30%"></div>
+              <div class="bar" style="height:45%"></div>
+              <div class="bar hi" style="height:60%"></div>
+              <div class="bar" style="height:38%"></div>
+              <div class="bar mid" style="height:55%"></div>
+              <div class="bar hi" style="height:72%"></div>
+              <div class="bar" style="height:48%"></div>
+              <div class="bar hi" style="height:85%"></div>
+              <div class="bar mid" style="height:65%"></div>
+              <div class="bar hi" style="height:90%"></div>
+              <div class="bar hi" style="height:95%"></div>
+            </div>
+            <div class="mock-automations">
+              <div class="mock-automation-row">
+                <div class="mock-auto-dot on"></div>
+                <span class="mock-auto-name">Atendimento WhatsApp — Agente IA 24/7</span>
+                <span class="mock-auto-badge ab-green">ativo</span>
+              </div>
+              <div class="mock-automation-row">
+                <div class="mock-auto-dot on"></div>
+                <span class="mock-auto-name">Qualificação de Leads — CRM Automático</span>
+                <span class="mock-auto-badge ab-green">ativo</span>
+              </div>
+              <div class="mock-automation-row">
+                <div class="mock-auto-dot on"></div>
+                <span class="mock-auto-name">Cobrança Automatizada — WhatsApp + Email</span>
+                <span class="mock-auto-badge ab-purple">agendado</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ── -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <span class="trust-label">Parceiros & Certificações</span>
+    <div class="trust-logos">
+      <img src="assets/meta-tech-provider.png" alt="Meta Tech Provider" style="height:36px;opacity:.7;filter:grayscale(30%);">
+      <span class="trust-logo-text">N8N</span>
+      <span class="trust-logo-text">OpenAI</span>
+      <span class="trust-logo-text">Supabase</span>
+      <span class="trust-logo-text">WhatsApp Business</span>
+      <span class="trust-logo-text">Tramontina</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION 1: PROBLEMA ── -->
+<section class="feat-section" id="problema">
+  <div class="wrap">
+    <div class="feat-grid">
+      <!-- Text -->
+      <div class="feat-text">
+        <p class="section-label" style="color: hsl(1,62%,60%)">O Problema</p>
+        <h2>Você está perdendo tempo e dinheiro</h2>
+        <p>Enquanto você faz tarefas manuais repetitivas, seus concorrentes estão automatizando processos com Inteligência Artificial.</p>
+        <ul class="feat-bullets">
+          <li>Horas gastas em trabalho manual que poderia ser automatizado</li>
+          <li>Equipe sobrecarregada com processos ineficientes</li>
+          <li>Crescimento limitado pela capacidade humana</li>
+          <li>Empresas que usam IA estão saindo na frente</li>
+        </ul>
+        <a href="#oferta" class="learn-more">Ver a solução →</a>
+      </div>
+      <!-- Mockup: Before/After -->
+      <div class="feat-card">
+        <div class="feat-card-header">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          <span class="feat-card-title">Sem XPIRIA vs. Com XPIRIA</span>
+        </div>
+        <div style="padding:24px;">
+          <div class="ba-grid">
+            <div class="ba-card ba-before">
+              <div class="ba-title">Sem XPIRIA</div>
+              <ul class="ba-items">
+                <li>Processos manuais</li>
+                <li>Semanas de desenvolvimento</li>
+                <li>Dificuldade em escalar</li>
+                <li>Tentativa e erro sozinho</li>
+                <li>Custos operacionais altos</li>
+                <li>Equipe sobrecarregada</li>
+              </ul>
+            </div>
+            <div class="ba-card ba-after">
+              <div class="ba-title">Com XPIRIA</div>
+              <ul class="ba-items">
+                <li>Automação inteligente</li>
+                <li>Dias para implementar</li>
+                <li>Escalabilidade garantida</li>
+                <li>Suporte especializado</li>
+                <li>Economia de até 50%</li>
+                <li>Time no estratégico</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 2: TECNOLOGIA ── -->
+<section class="feat-section" id="oferta">
+  <div class="wrap">
+    <div class="feat-grid" style="grid-template-columns:6fr 5fr;">
+      <!-- Mockup -->
+      <div class="feat-card">
+        <div class="feat-card-header">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          <span class="feat-card-title">N8N Workflow — Automação de Atendimento</span>
+        </div>
+        <div style="padding:20px;">
+          <!-- N8N-style workflow visualization -->
+          <svg viewBox="0 0 480 260" style="width:100%;height:auto;" xmlns="http://www.w3.org/2000/svg">
+            <!-- connections -->
+            <line x1="90" y1="60" x2="160" y2="60" stroke="hsl(246,8%,35%)" stroke-width="2"/>
+            <line x1="250" y1="60" x2="320" y2="60" stroke="hsl(246,8%,35%)" stroke-width="2"/>
+            <line x1="410" y1="60" x2="440" y2="60" stroke="hsl(246,8%,35%)" stroke-width="2"/>
+            <line x1="90" y1="160" x2="160" y2="160" stroke="hsl(246,8%,35%)" stroke-width="2"/>
+            <line x1="250" y1="160" x2="320" y2="160" stroke="hsl(246,8%,35%)" stroke-width="2"/>
+            <line x1="410" y1="160" x2="440" y2="160" stroke="hsl(246,8%,35%)" stroke-width="2"/>
+            <!-- vertical connections -->
+            <line x1="205" y1="90" x2="205" y2="130" stroke="hsl(246,8%,35%)" stroke-width="2"/>
+            <line x1="365" y1="90" x2="365" y2="130" stroke="hsl(246,8%,35%)" stroke-width="2"/>
+            <!-- Row 1 nodes -->
+            <rect x="10" y="40" width="80" height="40" rx="8" fill="hsl(246,18%,15%)" stroke="hsl(246,11%,22%)" stroke-width="1"/>
+            <text x="50" y="56" fill="hsl(152,38%,60%)" font-size="8" text-anchor="middle" font-family="Inter,sans-serif">Trigger</text>
+            <text x="50" y="68" fill="hsl(246,6%,65%)" font-size="7" text-anchor="middle" font-family="Inter,sans-serif">WhatsApp</text>
+            <rect x="160" y="40" width="90" height="40" rx="8" fill="hsl(246,18%,15%)" stroke="#7A3FF1" stroke-width="1"/>
+            <text x="205" y="56" fill="#7A3FF1" font-size="8" text-anchor="middle" font-family="Inter,sans-serif">Agente IA</text>
+            <text x="205" y="68" fill="hsl(246,6%,65%)" font-size="7" text-anchor="middle" font-family="Inter,sans-serif">Classifica intent</text>
+            <rect x="320" y="40" width="90" height="40" rx="8" fill="hsl(246,18%,15%)" stroke="hsl(246,11%,22%)" stroke-width="1"/>
+            <text x="365" y="56" fill="hsl(220,80%,65%)" font-size="8" text-anchor="middle" font-family="Inter,sans-serif">CRM</text>
+            <text x="365" y="68" fill="hsl(246,6%,65%)" font-size="7" text-anchor="middle" font-family="Inter,sans-serif">Salva lead</text>
+            <!-- Row 2 nodes -->
+            <rect x="10" y="140" width="80" height="40" rx="8" fill="hsl(246,18%,15%)" stroke="hsl(246,11%,22%)" stroke-width="1"/>
+            <text x="50" y="156" fill="hsl(44,78%,62%)" font-size="8" text-anchor="middle" font-family="Inter,sans-serif">Trigger</text>
+            <text x="50" y="168" fill="hsl(246,6%,65%)" font-size="7" text-anchor="middle" font-family="Inter,sans-serif">Email</text>
+            <rect x="160" y="140" width="90" height="40" rx="8" fill="hsl(246,18%,15%)" stroke="#7A3FF1" stroke-width="1"/>
+            <text x="205" y="156" fill="#7A3FF1" font-size="8" text-anchor="middle" font-family="Inter,sans-serif">Agente IA</text>
+            <text x="205" y="168" fill="hsl(246,6%,65%)" font-size="7" text-anchor="middle" font-family="Inter,sans-serif">Gera resposta</text>
+            <rect x="320" y="140" width="90" height="40" rx="8" fill="hsl(246,18%,15%)" stroke="hsl(246,11%,22%)" stroke-width="1"/>
+            <text x="365" y="156" fill="hsl(180,50%,62%)" font-size="8" text-anchor="middle" font-family="Inter,sans-serif">Notifica</text>
+            <text x="365" y="168" fill="hsl(246,6%,65%)" font-size="7" text-anchor="middle" font-family="Inter,sans-serif">Equipe + Slack</text>
+            <!-- Active indicator -->
+            <circle cx="195" cy="60" r="4" fill="hsl(152,38%,60%)"/>
+            <circle cx="195" cy="160" r="4" fill="hsl(152,38%,60%)"/>
+            <text x="240" y="230" fill="hsl(246,6%,55%)" font-size="10" text-anchor="middle" font-family="Inter,sans-serif">2 workflows ativos · 847 execuções hoje · 0 erros</text>
+          </svg>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="feat-text">
+        <p class="section-label" style="color: var(--green-600)">O que você terá acesso</p>
+        <h2>Tecnologia que trabalha 24/7 por você</h2>
+        <p>Seja aprendendo conosco ou com nossa equipe desenvolvendo para você, essas são as soluções que vão transformar seu negócio.</p>
+        <ul class="feat-bullets">
+          <li><strong style="color:var(--gray-700)">Agentes de IA</strong> — Assistentes virtuais que entendem, decidem e executam tarefas automaticamente</li>
+          <li><strong style="color:var(--gray-700)">Automações com N8N</strong> — Conecte ferramentas e sistemas sem escrever código complexo</li>
+          <li><strong style="color:var(--gray-700)">Integração Instantânea</strong> — WhatsApp, Email, CRM, APIs — tudo funcionando junto</li>
+          <li><strong style="color:var(--gray-700)">Resultados Rápidos</strong> — Implemente em dias, não meses. ROI desde a primeira semana</li>
+        </ul>
+        <a href="https://wa.me/5541985037379" class="learn-more">Quero conhecer →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 3: PATH 1 ── -->
+<section class="feat-section" id="aprender">
+  <div class="wrap">
+    <div class="feat-grid">
+      <div class="feat-text">
+        <div class="path-tag"><span class="path-number">1</span> Caminho 1</div>
+        <p class="section-label" style="color: var(--blue-600)">Aprenda com a Gente</p>
+        <h2>Pare de Depender.<br>Aprenda a Construir.</h2>
+        <p>Cansado de depender de terceiros? Transforme você e sua equipe em especialistas em IA e automações na prática.</p>
+        <div class="curriculum-tags">
+          <span class="cur-tag">N8N</span>
+          <span class="cur-tag">Agentes de IA</span>
+          <span class="cur-tag">APIs & Integrações</span>
+          <span class="cur-tag">Supabase / SQL</span>
+          <span class="cur-tag">Claude · ChatGPT · Gemini</span>
+          <span class="cur-tag">Git & Versionamento</span>
+        </div>
+        <ul class="feat-bullets">
+          <li>→ Nunca mais fique refém de desenvolvedores</li>
+          <li>→ Entenda exatamente o que está sendo construído</li>
+          <li>→ Acelere decisões com conhecimento técnico real</li>
+        </ul>
+        <a href="https://wa.me/5541985037379" class="btn-pill-lg" style="margin-top:8px;display:inline-flex;">Quero Desenvolver Autonomia →</a>
+      </div>
+      <!-- Mockup: Learning platform -->
+      <div class="feat-card">
+        <div class="feat-card-header">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          <span class="feat-card-title">Plataforma de Aprendizado</span>
+        </div>
+        <div style="padding:20px;display:flex;flex-direction:column;gap:10px;">
+          <div class="pillar-list">
+            <div class="pillar">
+              <div class="pillar-icon">🎯</div>
+              <div>
+                <div class="pillar-title">Mentoria Individual</div>
+                <div class="pillar-desc">Acompanhamento personalizado com especialistas. ✓ Acelere meses de aprendizado em semanas</div>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">📹</div>
+              <div>
+                <div class="pillar-title">Aulas Gravadas</div>
+                <div class="pillar-desc">Conteúdo estruturado no seu ritmo, com projetos reais. ✓ Aprenda quando e onde quiser</div>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">🤝</div>
+              <div>
+                <div class="pillar-title">Networking Exclusivo</div>
+                <div class="pillar-desc">Profissionais transformando negócios com IA. ✓ Oportunidades surgem de conexões certas</div>
+              </div>
+            </div>
+            <div class="pillar">
+              <div class="pillar-icon">💬</div>
+              <div>
+                <div class="pillar-title">Comunidade Ativa</div>
+                <div class="pillar-desc">Suporte contínuo e acesso a especialistas. ✓ Nunca esteja sozinho na jornada</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 4: PATH 2 (alt bg) ── -->
+<section class="feat-section section-alt" id="solucao">
+  <div class="wrap">
+    <div class="feat-grid" style="grid-template-columns:6fr 5fr;">
+      <!-- Mockup: Projects list -->
+      <div class="feat-card">
+        <div class="feat-card-header">
+          <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+          <span class="feat-card-title">Projetos Entregues — Exemplos</span>
+        </div>
+        <div style="padding:20px;">
+          <div class="proj-list">
+            <div class="proj-row">
+              <div class="proj-dot" style="background:#7A3FF1"></div>
+              <span class="proj-name">Cobrança Automatizada</span>
+              <span class="proj-sol">WhatsApp + Email + SMS</span>
+              <span class="proj-badge" style="background:hsl(152,20%,12%);color:var(--green-600);border:1px solid hsl(152,30%,18%)">entregue</span>
+            </div>
+            <div class="proj-row">
+              <div class="proj-dot" style="background:var(--blue-500)"></div>
+              <span class="proj-name">CRM Sob Medida</span>
+              <span class="proj-sol">Pipeline + Scoring + WhatsApp</span>
+              <span class="proj-badge" style="background:hsl(152,20%,12%);color:var(--green-600);border:1px solid hsl(152,30%,18%)">entregue</span>
+            </div>
+            <div class="proj-row">
+              <div class="proj-dot" style="background:hsl(44,78%,50%)"></div>
+              <span class="proj-name">Dashboard de Métricas</span>
+              <span class="proj-sol">KPIs em tempo real</span>
+              <span class="proj-badge" style="background:hsl(152,20%,12%);color:var(--green-600);border:1px solid hsl(152,30%,18%)">entregue</span>
+            </div>
+            <div class="proj-row">
+              <div class="proj-dot" style="background:hsl(180,50%,44%)"></div>
+              <span class="proj-name">Plataforma de Agendamentos</span>
+              <span class="proj-sol">Confirmação + Lembretes automáticos</span>
+              <span class="proj-badge" style="background:hsl(152,20%,12%);color:var(--green-600);border:1px solid hsl(152,30%,18%)">entregue</span>
+            </div>
+            <div class="proj-row">
+              <div class="proj-dot" style="background:var(--pink-600)"></div>
+              <span class="proj-name">Sistema de Pedidos</span>
+              <span class="proj-sol">Cardápio digital + delivery</span>
+              <span class="proj-badge" style="background:hsl(152,20%,12%);color:var(--green-600);border:1px solid hsl(152,30%,18%)">entregue</span>
+            </div>
+            <div class="proj-row">
+              <div class="proj-dot" style="background:hsl(1,62%,55%)"></div>
+              <span class="proj-name">Automação de Propostas</span>
+              <span class="proj-sol">PDFs gerados automaticamente</span>
+              <span class="proj-badge" style="background:hsl(152,20%,12%);color:var(--green-600);border:1px solid hsl(152,30%,18%)">entregue</span>
+            </div>
+          </div>
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--gray-200);display:flex;gap:24px;">
+            <div style="font-size:12px;color:var(--gray-500)"><span style="font-size:18px;font-weight:800;color:var(--foreground)">+20</span> anos exp.</div>
+            <div style="font-size:12px;color:var(--gray-500)"><span style="font-size:18px;font-weight:800;color:var(--foreground)">50+</span> projetos</div>
+            <div style="font-size:12px;color:var(--gray-500)"><span style="font-size:18px;font-weight:800;color:var(--foreground)">3</span> grandes marcas</div>
+          </div>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="feat-text">
+        <div class="path-tag"><span class="path-number">2</span> Caminho 2</div>
+        <p class="section-label" style="color: var(--yellow-600)">Desenvolvemos para Você</p>
+        <h2>Focamos na Tecnologia. Você Foca no Negócio.</h2>
+        <p>Sua equipe está sobrecarregada? Processos manuais travando o crescimento? Nós construímos a solução enquanto você cuida do que realmente importa.</p>
+        <ul class="feat-bullets">
+          <li><strong style="color:var(--gray-700)">Automações de Atendimento</strong> — Chatbots IA, respostas 24/7, qualificação de leads</li>
+          <li><strong style="color:var(--gray-700)">Otimização de Processos</strong> — Eliminamos tarefas repetitivas, workflows, integrações</li>
+          <li><strong style="color:var(--gray-700)">Análise de Dados</strong> — Dashboards inteligentes, insights automáticos</li>
+          <li><strong style="color:var(--gray-700)">Sistemas Web & Apps</strong> — Do conceito ao deploy em produção em semanas</li>
+        </ul>
+        <a href="https://wa.me/5541985037379" class="btn-pill-lg" style="margin-top:8px;background:#5a5a8a;display:inline-flex;">Quero uma Solução Sob Medida →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION 5: FOUNDERS ── -->
+<section class="feat-section" id="mentores">
+  <div class="wrap">
+    <div class="feat-grid">
+      <div class="feat-text">
+        <p class="section-label" style="color: var(--cyan-600)">Seus Mentores</p>
+        <h2>Aprenda com quem já construiu</h2>
+        <p>Combinação única de décadas de experiência em desenvolvimento com expertise de ponta em Inteligência Artificial.</p>
+        <ul class="feat-bullets">
+          <li>Já construímos tecnologia para Tramontina, Carmen Steffens, Berlanda, Madeira Madeira e mais</li>
+          <li>+20 anos de experiência em e-commerce e desenvolvimento</li>
+          <li>Referências em N8N, automações e IA aplicada a negócios</li>
+          <li>Easyvox Founders — SaaS de IA para atendimento</li>
+        </ul>
+        <a href="https://wa.me/5541985037379" class="learn-more">Conversar com um mentor →</a>
+      </div>
+      <!-- Founders cards -->
+      <div>
+        <div class="founders-grid">
+          <div class="founder-card">
+            <img src="assets/bruno-afonso.png" alt="Bruno Afonso" class="founder-photo">
+            <div>
+              <div class="founder-name">Bruno Afonso</div>
+              <div class="founder-role">XPIRIA Co-Founder</div>
+              <ul class="founder-bullets">
+                <li>Especialista em Stacks de Desenvolvimento</li>
+                <li>+20 anos em e-commerce</li>
+                <li>Tramontina · Carmen Steffens · Berlanda</li>
+                <li>Easyvox Founder</li>
+              </ul>
+              <a href="https://www.linkedin.com/in/brunoafonso/" class="founder-li-link">LinkedIn →</a>
+            </div>
+          </div>
+          <div class="founder-card">
+            <img src="assets/pedro-mallet.png" alt="Pedro Mallet" class="founder-photo">
+            <div>
+              <div class="founder-name">Pedro Mallet</div>
+              <div class="founder-role">XPIRIA Co-Founder</div>
+              <ul class="founder-bullets">
+                <li>Especialista em N8N e Automações</li>
+                <li>Referência em IA aplicada</li>
+                <li>Easyvox Founder</li>
+              </ul>
+              <a href="https://www.linkedin.com/in/pedromallet/" class="founder-li-link">LinkedIn →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div class="stats-section" id="resultados">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div style="text-align:center;">
+        <div class="stat-n">80%</div>
+        <div class="stat-l">Redução de tempo em tarefas manuais</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="stat-n">3x</div>
+        <div class="stat-l">Aumento de produtividade</div>
+      </div>
+      <div style="text-align:center;">
+        <div class="stat-n">50%</div>
+        <div class="stat-l">Economia em custos operacionais</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="testimonials">
+  <div class="wrap">
+    <p class="section-label" style="color:var(--gray-500);text-align:center;">Resultados</p>
+    <h2 class="section-heading">Transformações Reais</h2>
+    <p class="section-sub">Histórias de quem aprendeu conosco e de quem confiou em nossas soluções.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-type" style="color:var(--green-600)">Aluno</div>
+        <div class="testi-highlight">⏱️ 80% menos tempo</div>
+        <p class="testi-q">"Em 2 semanas do workshop, automatizei processos que antes tomavam 4 horas do meu dia. Hoje tenho autonomia total."</p>
+        <div class="testi-author"><div class="testi-avatar">JS</div><div><div class="testi-name">João Silva</div><div class="testi-role">CEO, TechStartup</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-type" style="color:var(--green-600)">Aluno</div>
+        <div class="testi-highlight">📈 3x mais produtivo</div>
+        <p class="testi-q">"A mentoria me deu a visão estratégica que faltava. Aprendi a pensar automação como diferencial competitivo."</p>
+        <div class="testi-author"><div class="testi-avatar">MS</div><div><div class="testi-name">Maria Santos</div><div class="testi-role">Gerente de Operações</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-type" style="color:var(--green-600)">Aluno</div>
+        <div class="testi-highlight">🤖 5 agentes criados</div>
+        <p class="testi-q">"Saí do zero para criar meus próprios agentes de IA. O suporte da comunidade é incrível, sempre tem alguém para ajudar."</p>
+        <div class="testi-author"><div class="testi-avatar">LO</div><div><div class="testi-name">Lucas Oliveira</div><div class="testi-role">Empreendedor Digital</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-type" style="color:var(--green-600)">Aluno</div>
+        <div class="testi-highlight">🎯 ROI em 1 semana</div>
+        <p class="testi-q">"A didática do Bruno é excepcional. Conceitos complexos ficam simples e aplicáveis no mesmo dia."</p>
+        <div class="testi-author"><div class="testi-avatar">AC</div><div><div class="testi-name">Ana Paula Costa</div><div class="testi-role">Product Manager</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-type" style="color:var(--blue-600)">Cliente</div>
+        <div class="testi-highlight">📞 70% menos chamadas</div>
+        <p class="testi-q">"A XPIRIA desenvolveu nosso sistema de atendimento com IA. Reduzimos 70% das chamadas manuais no primeiro mês."</p>
+        <div class="testi-author"><div class="testi-avatar">CM</div><div><div class="testi-name">Carlos Mendes</div><div class="testi-role">Diretor, Clínica Premium</div></div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-type" style="color:var(--blue-600)">Cliente</div>
+        <div class="testi-highlight">💰 ROI em 2 meses</div>
+        <p class="testi-q">"Nosso chatbot agora resolve 85% das dúvidas sem intervenção humana. Investimento que se pagou em 2 meses."</p>
+        <div class="testi-author"><div class="testi-avatar">RS</div><div><div class="testi-name">Ricardo Souza</div><div class="testi-role">CEO, Imobiliária Digital</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTORS ── -->
+<section class="feat-section" style="padding:60px 0;">
+  <div class="wrap">
+    <p class="section-label" style="color:var(--gray-500);text-align:center;">Onde Atuamos</p>
+    <h2 class="section-heading">Setores que Atendemos</h2>
+    <p class="section-sub">Desenvolvemos soluções personalizadas para diversos segmentos, sempre focando em automação e resultados reais.</p>
+    <div class="sectors-grid">
+      <div class="sector-item"><div class="sector-name">E-commerce</div><div class="sector-desc">Plataformas, marketplaces e automações de vendas</div></div>
+      <div class="sector-item"><div class="sector-name">Hospitais e Clínicas</div><div class="sector-desc">Agendamentos inteligentes e prontuários digitais</div></div>
+      <div class="sector-item"><div class="sector-name">Restaurantes</div><div class="sector-desc">Cardápios digitais, delivery e pedidos</div></div>
+      <div class="sector-item"><div class="sector-name">Cobranças</div><div class="sector-desc">Régua automatizada e recuperação de crédito</div></div>
+      <div class="sector-item"><div class="sector-name">SAC e Suporte</div><div class="sector-desc">Chatbots 24/7 e atendimento multicanal</div></div>
+      <div class="sector-item"><div class="sector-name">Pré-vendas</div><div class="sector-desc">Qualificação automática de leads</div></div>
+      <div class="sector-item"><div class="sector-name">Imobiliárias</div><div class="sector-desc">Tours virtuais e atendimento automatizado</div></div>
+      <div class="sector-item"><div class="sector-name">Infoprodutores</div><div class="sector-desc">Funis de vendas e gestão de alunos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="feat-section" id="faq" style="padding:80px 0;">
+  <div class="wrap">
+    <p class="section-label" style="color:var(--gray-500);text-align:center;">Dúvidas Frequentes</p>
+    <h2 class="section-heading">Perguntas Respondidas</h2>
+    <p class="section-sub">Tire suas dúvidas antes de dar o próximo passo.</p>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Preciso ter equipe técnica para contratar a XPIRIA?</div></div>
+      <div class="faq-item"><div class="faq-q">Quanto tempo leva uma implementação?</div></div>
+      <div class="faq-item"><div class="faq-q">O que está incluso na mentoria?</div></div>
+      <div class="faq-item"><div class="faq-q">Vocês desenvolvem para o meu segmento?</div></div>
+      <div class="faq-item"><div class="faq-q">Vocês fazem automações com CRM, ERP, Calendários e outras ferramentas?</div></div>
+      <div class="faq-item"><div class="faq-q">Como funciona o suporte após a entrega?</div></div>
+      <div class="faq-item"><div class="faq-q">Qual o investimento para começar?</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOTTOM CTA ── -->
+<section class="cta-section">
+  <div class="wrap">
+    <p class="section-label" style="color:var(--gray-500);margin-bottom:8px;">Iniciar Conversa Estratégica</p>
+    <h2>Qual é o seu próximo passo?</h2>
+    <p>Independente do caminho que escolher, tudo começa com uma conversa para entender seu momento e desenhar a melhor estratégia.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5541985037379" class="btn-pill-lg">Quero Desenvolver Autonomia →</a>
+      <a href="https://wa.me/5541985037379" class="btn-pill-outline-lg">Quero uma Solução Sob Medida</a>
+    </div>
+    <div class="cta-badges">
+      <span class="cta-badge">Sem compromisso</span>
+      <span class="cta-badge">Resposta em 24h</span>
+      <span class="cta-badge">Análise personalizada</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo-xpiria.png" alt="XPIRIA" style="height:32px;">
+        <p class="footer-brand-p">AI & Automação para Negócios.<br>Avenida Paulista, 1636 — Conj. 04, Andar 15<br>São Paulo - SP, 01310-200</p>
+      </div>
+      <div class="footer-col">
+        <h4>Soluções</h4>
+        <ul class="footer-links">
+          <li><a href="#aprender">Aprenda com a Gente</a></li>
+          <li><a href="#solucao">Solução Sob Medida</a></li>
+          <li><a href="#oferta">Agentes de IA</a></li>
+          <li><a href="#oferta">Automações N8N</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul class="footer-links">
+          <li><a href="#mentores">Quem Somos</a></li>
+          <li><a href="https://xpiria.dev/blog">Blog</a></li>
+          <li><a href="#resultados">Resultados</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul class="footer-links">
+          <li><a href="tel:+5541985037379">(41) 9 8503-7379</a></li>
+          <li><a href="https://wa.me/5541985037379">WhatsApp</a></li>
+          <li><a href="https://instagram.com/xpiria.ai">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@xpiria-AI">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p>© 2024 XPIRIA. Todos os direitos reservados. CNPJ: 60.184.707/0001-27</p>
+      <div class="footer-socials">
+        <a href="https://xpiria.dev/termos">Termos</a>
+        <a href="https://xpiria.dev/privacidade">Privacidade</a>
+        <a href="https://instagram.com/xpiria.ai">Instagram</a>
+        <a href="https://www.youtube.com/@xpiria-AI">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

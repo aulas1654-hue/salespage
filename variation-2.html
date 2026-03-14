@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XPIRIA — IA & Automação para Negócios</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    /* ── Vercel CSS tokens (verbatim) ── */
+    :root {
+      --geist-space: 4px;
+      --geist-space-2x: 8px;
+      --geist-space-3x: 12px;
+      --geist-space-4x: 16px;
+      --geist-space-6x: 24px;
+      --geist-space-8x: 32px;
+      --geist-space-10x: 40px;
+      --geist-space-16x: 64px;
+      --geist-space-24x: 96px;
+      --geist-space-32x: 128px;
+      --geist-space-48x: 192px;
+      --geist-space-gap: 24px;
+      --geist-space-gap-half: 12px;
+      --geist-space-small: 32px;
+      --geist-space-medium: 40px;
+      --geist-space-large: 48px;
+      --geist-page-margin: var(--geist-space-gap);
+      --geist-page-width: 1200px;
+      --geist-radius: 6px;
+      --geist-marketing-radius: 8px;
+      --header-height: 64px;
+      --header-zindex: 75;
+      --geist-foreground: #fff;
+      --geist-background: #000;
+      --accents-8: #fafafa;
+      --accents-7: #eaeaea;
+      --accents-6: #999;
+      --accents-5: #888;
+      --accents-4: #666;
+      --accents-3: #444;
+      --accents-2: #333;
+      --accents-1: #111;
+      --header-border-bottom: 0 1px 0 0 #ffffff1a;
+      --shadow-extra-small: 0 0 0 1px var(--accents-2);
+      --shadow-small: 0 0 0 1px var(--accents-2);
+      --geist-text-gradient: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.75) 100%);
+      --ds-background-100-value: 0, 0%, 4%;
+      --ds-background-200-value: 0, 0%, 0%;
+      --ds-shadow-border-base: 0 0 0 1px #ffffff25;
+      --ds-shadow-small: 0px 1px 2px #00000029;
+      --ds-shadow-border-small: 0 0 0 1px #ffffff25, 0px 1px 2px #00000029;
+      --ds-shadow-medium: 0px 2px 2px #00000052, 0px 8px 8px -8px #00000029;
+      --ds-shadow-border-medium: 0 0 0 1px #ffffff25, 0px 2px 2px #00000052;
+      --ds-gray-alpha-100: #ffffff0f;
+      --ds-gray-alpha-200: #ffffff17;
+      --ds-gray-alpha-300: #ffffff21;
+      --ds-gray-alpha-500: #ffffff3d;
+      --ds-blue-900: oklch(71.7% .1648 250.794);
+      --develop-start-gradient: oklch(59.59% .24 255.092);
+      --develop-end-gradient: oklch(81.58% .189 190.74);
+      --develop-text: oklch(57.49% .249 257.84);
+      --preview-start-gradient: oklch(49.07% .272 300.45);
+      --preview-end-gradient: oklch(64.53% .292 2.47);
+      --preview-text: oklch(59.93% .274 352.55);
+      --ship-start-gradient: oklch(67.3% .266 25.0397);
+      --ship-end-gradient: oklch(85.82% .201 91.19);
+      --ship-text: oklch(68.79% .25 27.76);
+      --geist-success: #0070f3;
+      --geist-violet: #7928ca;
+      --geist-violet-light: #8a63d2;
+      --geist-cyan: #50e3c2;
+      --geist-highlight-pink: #ff0080;
+      --ds-gray-1000-value: 0, 0%, 93%;
+      --ds-gray-600-value: 0, 0%, 53%;
+      --ds-gray-500-value: 0, 0%, 27%;
+      --ds-gray-400-value: 0, 0%, 18%;
+      --ds-gray-300-value: 0, 0%, 16%;
+      --ds-gray-200-value: 0, 0%, 12%;
+      --ds-gray-100-value: 0, 0%, 10%;
+      --ds-background-100: hsl(0,0%,4%);
+      --ds-background-200: hsl(0,0%,0%);
+      --ds-gray-100: hsl(0,0%,10%);
+      --ds-gray-200: hsl(0,0%,12%);
+      --ds-gray-300: hsl(0,0%,16%);
+      --ds-gray-400: hsl(0,0%,18%);
+      --ds-gray-500: hsl(0,0%,27%);
+      --ds-gray-600: hsl(0,0%,53%);
+      --ds-gray-700: hsl(0,0%,56%);
+      --ds-gray-900: hsl(0,0%,63%);
+      --ds-gray-1000: hsl(0,0%,93%);
+      --ds-motion-timing-swift: cubic-bezier(.175, .885, .32, 1.1);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html, body {
+      background: var(--geist-background);
+      font-family: var(--font-sans);
+      color: var(--geist-foreground);
+      -webkit-font-smoothing: antialiased;
+      margin: 0;
+      font-size: 100%;
+      color-scheme: dark;
+      line-height: 1.5;
+      font-feature-settings: "liga" 1;
+    }
+    * { box-sizing: border-box; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Container */
+    .wrap { max-width: var(--geist-page-width); margin: 0 auto; padding: 0 var(--geist-space-6x); }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: sticky; top: 0;
+      z-index: var(--header-zindex);
+      height: var(--header-height);
+      background: #000;
+      box-shadow: var(--header-border-bottom);
+      display: flex; align-items: center;
+    }
+    .nav-inner { max-width: var(--geist-page-width); margin: 0 auto; padding: 0 var(--geist-space-6x); display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .nav-logo img { height: 24px; display: block; }
+    .nav-links { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--accents-5); font-size: 14px; padding: 6px 14px; transition: color .15s; }
+    .nav-links a:hover { color: var(--geist-foreground); }
+    .nav-actions { display: flex; align-items: center; gap: var(--geist-space-2x); }
+    .btn-nav { font-size: 14px; color: var(--accents-5); padding: 6px 12px; background: transparent; border: none; cursor: pointer; transition: color .15s; }
+    .btn-nav:hover { color: var(--geist-foreground); }
+    .btn-fill { background: #fff; color: #000; border: none; border-radius: var(--geist-radius); padding: 6px 14px; font-size: 14px; font-weight: 500; cursor: pointer; transition: background .15s; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-fill:hover { background: var(--accents-7); }
+    .btn-fill-lg { background: #fff; color: #000; border: none; border-radius: var(--geist-radius); padding: 10px 20px; font-size: 14px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background .15s; }
+    .btn-fill-lg:hover { background: var(--accents-7); }
+    .btn-outline-lg { background: transparent; color: var(--geist-foreground); border: 1px solid var(--accents-3); border-radius: var(--geist-radius); padding: 10px 20px; font-size: 14px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all .15s; }
+    .btn-outline-lg:hover { border-color: var(--accents-6); }
+    .btn-outline-pill-lg { background: transparent; color: var(--geist-foreground); border: 1px solid var(--accents-3); border-radius: 9999px; padding: 10px 24px; font-size: 15px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all .15s; }
+    .btn-outline-pill-lg:hover { border-color: var(--accents-6); }
+    .btn-fill-pill-lg { background: #fff; color: #000; border: none; border-radius: 9999px; padding: 10px 24px; font-size: 15px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+
+    /* ── HERO ── */
+    .hero { padding: 96px 0 64px; text-align: center; background: #000; }
+    .hero-new-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--accents-6); border: 1px solid var(--accents-2); background: var(--ds-gray-100); border-radius: var(--geist-marketing-radius); padding: 4px 12px; margin-bottom: 24px; }
+    .hero-new-dot { background: var(--ds-blue-900); border-radius: 50%; width: 6px; height: 6px; }
+    .hero h1 {
+      font-size: 60px; font-weight: 700; line-height: 1.1; letter-spacing: -0.03em;
+      background: var(--geist-text-gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      max-width: 800px; margin: 0 auto 20px;
+    }
+    .hero-inline-badge { display: inline; font-size: inherit; font-weight: inherit; letter-spacing: inherit; line-height: inherit; background: linear-gradient(135deg, var(--develop-start-gradient), var(--develop-end-gradient)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-sub { font-size: 16px; color: var(--accents-5); max-width: 520px; margin: 0 auto 32px; line-height: 1.65; }
+    .hero-integrations { display: flex; gap: var(--geist-space-3x); justify-content: center; align-items: center; margin-bottom: 40px; flex-wrap: wrap; }
+    .integration-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--accents-5); border: 1px solid var(--accents-2); border-radius: 9999px; padding: 4px 12px; }
+    .integration-dot { width: 8px; height: 8px; border-radius: 50%; }
+    .hero-panels { display: grid; grid-template-columns: 1fr 1fr; gap: var(--geist-space-6x); max-width: 960px; margin: 0 auto 0; }
+    .hero-panel { background: var(--ds-background-100); border: 1px solid var(--accents-2); border-radius: var(--geist-marketing-radius); overflow: hidden; }
+    .hero-panel-header { background: var(--ds-gray-100); border-bottom: 1px solid var(--accents-2); padding: 10px 14px; display: flex; align-items: center; gap: 6px; }
+    .hero-panel-title { font-size: 11px; color: var(--accents-4); margin-left: 6px; font-family: 'Courier New', monospace; }
+    .hero-panel-body { padding: 18px; font-size: 12px; font-family: 'Courier New', monospace; color: var(--accents-4); line-height: 1.85; min-height: 200px; }
+    .code-keyword { color: #79c0ff; }
+    .code-string { color: #a5d6ff; }
+    .code-comment { color: var(--accents-4); }
+    .code-func { color: #d2a8ff; }
+    .code-var { color: #ffa657; }
+    .code-green { color: #7ee787; }
+    .code-pink { color: #ff7b72; }
+    .hero-ctas { display: flex; gap: var(--geist-space-3x); justify-content: center; margin-bottom: var(--geist-space-10x); }
+    .hero-proof { display: flex; gap: var(--geist-space-6x); justify-content: center; margin-bottom: 48px; flex-wrap: wrap; }
+    .proof-item { font-size: 13px; color: var(--accents-5); display: flex; align-items: center; gap: 6px; }
+    .proof-check { color: var(--geist-success); font-size: 12px; }
+
+    /* ── CARDS / BASE ── */
+    .card { background: var(--ds-background-100); border: 1px solid var(--accents-2); border-radius: var(--geist-marketing-radius); box-shadow: var(--ds-shadow-border-medium); }
+    .card-header { background: var(--ds-gray-100); border-bottom: 1px solid var(--accents-2); padding: 10px 14px; display: flex; align-items: center; gap: 6px; }
+    .card-title { font-size: 11px; color: var(--accents-4); margin-left: 6px; }
+    .cdot { width: 10px; height: 10px; border-radius: 50%; }
+    .cd-r { background: #3d2020; }
+    .cd-y { background: #3d3220; }
+    .cd-g { background: #1d3d20; }
+
+    /* ── SECTIONS ── */
+    .section { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+    .s-label { font-size: 12px; font-weight: 500; color: var(--accents-5); margin-bottom: 12px; }
+    .s-h2 { font-size: 40px; font-weight: 700; letter-spacing: -0.025em; color: var(--geist-foreground); line-height: 1.15; margin: 0 0 16px; }
+    .s-h2-center { text-align: center; }
+    .s-p { font-size: 15px; color: var(--accents-5); line-height: 1.7; margin: 0 0 24px; }
+    .s-p-center { text-align: center; max-width: 560px; margin-left: auto; margin-right: auto; margin-bottom: 48px; }
+
+    /* 2-col feature layout */
+    .feat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .feat-text-block { display: flex; flex-direction: column; gap: 0; }
+    .feat-bullets { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 10px; }
+    .feat-bullets li { font-size: 13px; color: var(--accents-5); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+    .feat-bullets li::before { content: "—"; color: var(--accents-3); flex-shrink: 0; }
+    .feat-cta { font-size: 13px; color: var(--ds-blue-900); display: inline-flex; align-items: center; gap: 4px; transition: opacity .15s; }
+    .feat-cta:hover { opacity: 0.8; }
+
+    /* 3-col feature cards */
+    .feature-grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--geist-space-6x); }
+    .feat-card { background: var(--ds-background-100); border: 1px solid var(--accents-2); border-radius: var(--geist-marketing-radius); padding: 20px; }
+    .feat-card-icon { width: 32px; height: 32px; border-radius: 6px; background: var(--ds-gray-200); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 14px; }
+    .feat-card-title { font-size: 14px; font-weight: 600; color: var(--geist-foreground); margin-bottom: 6px; }
+    .feat-card-desc { font-size: 13px; color: var(--accents-5); line-height: 1.55; }
+
+    /* 2-col info blocks */
+    .info-2col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--geist-space-6x); margin-top: 48px; }
+    .info-block-title { font-size: 14px; font-weight: 600; color: var(--geist-foreground); margin-bottom: 8px; }
+    .info-block-desc { font-size: 13px; color: var(--accents-5); line-height: 1.6; margin-bottom: 16px; }
+    .icon-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+    .icon-list li { font-size: 12px; color: var(--accents-6); display: flex; align-items: center; gap: 6px; }
+    .icon-list li::before { content: "◈"; font-size: 10px; color: var(--accents-4); }
+
+    /* Timeline/trace bar */
+    .trace-container { background: var(--ds-background-100); border: 1px solid var(--accents-2); border-radius: var(--geist-marketing-radius); padding: 20px; overflow: hidden; }
+    .trace-header { font-size: 11px; color: var(--accents-4); margin-bottom: 16px; font-family: 'Courier New', monospace; display: flex; justify-content: space-between; }
+    .trace-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .trace-label { font-size: 11px; color: var(--accents-5); width: 100px; flex-shrink: 0; font-family: 'Courier New', monospace; }
+    .trace-bar-wrap { flex: 1; height: 20px; background: var(--ds-gray-100); border-radius: 3px; overflow: hidden; position: relative; }
+    .trace-bar { height: 100%; border-radius: 3px; position: absolute; }
+    .trace-time { font-size: 10px; color: var(--accents-4); width: 40px; text-align: right; flex-shrink: 0; }
+
+    /* Testimonials */
+    .testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--geist-space-6x); }
+    .testi-card { background: var(--ds-background-100); border: 1px solid var(--accents-2); border-radius: var(--geist-marketing-radius); padding: 20px; display: flex; flex-direction: column; }
+    .testi-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; margin-bottom: 12px; width: fit-content; }
+    .testi-badge-aluno { background: #0d1f0d; color: #7ee787; border: 1px solid #1a3a1a; }
+    .testi-badge-cliente { background: #0d1220; color: #79c0ff; border: 1px solid #1a2540; }
+    .testi-highlight { font-size: 13px; font-weight: 600; color: var(--geist-foreground); margin-bottom: 8px; }
+    .testi-q { font-size: 13px; color: var(--accents-5); line-height: 1.6; flex: 1; margin-bottom: 16px; }
+    .testi-author { display: flex; align-items: center; gap: 10px; }
+    .testi-av { width: 28px; height: 28px; border-radius: 50%; background: var(--ds-gray-200); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--accents-6); flex-shrink: 0; }
+    .testi-name { font-size: 12px; font-weight: 600; color: var(--geist-foreground); }
+    .testi-role { font-size: 11px; color: var(--accents-4); }
+
+    /* Stats */
+    .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; padding: 48px 0; border-top: 1px solid var(--accents-2); border-bottom: 1px solid var(--accents-2); }
+    .stat-n { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; color: var(--geist-foreground); line-height: 1; }
+    .stat-l { font-size: 13px; color: var(--accents-5); margin-top: 6px; }
+
+    /* Get started cards */
+    .get-started-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: var(--geist-space-6x); }
+    .gs-card { background: var(--ds-background-100); border: 1px solid var(--accents-2); border-radius: var(--geist-marketing-radius); padding: 20px; }
+    .gs-icon { font-size: 20px; margin-bottom: 12px; }
+    .gs-title { font-size: 14px; font-weight: 600; color: var(--geist-foreground); margin-bottom: 6px; }
+    .gs-desc { font-size: 13px; color: var(--accents-5); line-height: 1.55; margin-bottom: 16px; }
+
+    /* FAQ */
+    .faq-list { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 1px; }
+    .faq-item { background: var(--ds-background-100); border: 1px solid var(--accents-2); border-radius: var(--geist-radius); margin-bottom: 4px; }
+    .faq-q { padding: 14px 18px; font-size: 14px; font-weight: 500; color: var(--ds-gray-1000); display: flex; justify-content: space-between; align-items: center; cursor: default; }
+    .faq-q::after { content: "+"; color: var(--accents-4); font-size: 16px; }
+
+    /* Sectors */
+    .sector-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: var(--geist-space-3x); }
+    .sector-chip { background: var(--ds-gray-100); border: 1px solid var(--accents-2); border-radius: var(--geist-radius); padding: 10px 14px; }
+    .sector-chip-name { font-size: 12px; font-weight: 600; color: var(--ds-gray-1000); }
+    .sector-chip-desc { font-size: 11px; color: var(--accents-4); margin-top: 2px; line-height: 1.4; }
+
+    /* Before/After */
+    .ba-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: var(--geist-space-6x); }
+    .ba-col-title { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 14px; }
+    .ba-items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+    .ba-items li { font-size: 13px; color: var(--accents-5); display: flex; align-items: center; gap: 8px; }
+
+    /* Footer */
+    footer { background: #000; border-top: 1px solid var(--accents-2); padding: 60px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+    .footer-tagline { font-size: 13px; color: var(--accents-4); margin-top: 12px; line-height: 1.5; }
+    .footer-col-h { font-size: 12px; font-weight: 600; color: var(--accents-6); margin-bottom: 14px; }
+    .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 13px; color: var(--accents-4); transition: color .15s; }
+    .footer-links a:hover { color: var(--geist-foreground); }
+    .footer-bot { border-top: 1px solid var(--accents-2); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bot-p { font-size: 12px; color: var(--accents-4); }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-socials a { font-size: 12px; color: var(--accents-4); transition: color .15s; }
+    .footer-socials a:hover { color: var(--geist-foreground); }
+
+    /* Path cards */
+    .path-choice { display: grid; grid-template-columns: 1fr 1fr; gap: var(--geist-space-6x); margin-top: 48px; }
+    .path-card { background: var(--ds-background-100); border: 1px solid var(--accents-2); border-radius: var(--geist-marketing-radius); padding: 24px; }
+    .path-num { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accents-4); margin-bottom: 8px; }
+    .path-title { font-size: 18px; font-weight: 700; color: var(--geist-foreground); margin-bottom: 8px; line-height: 1.3; }
+    .path-desc { font-size: 13px; color: var(--accents-5); line-height: 1.6; margin-bottom: 20px; }
+    .path-items { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-direction: column; gap: 8px; }
+    .path-items li { font-size: 12px; color: var(--accents-5); display: flex; align-items: flex-start; gap: 7px; line-height: 1.4; }
+    .path-items li::before { content: "›"; color: var(--ds-blue-900); flex-shrink: 0; font-size: 14px; line-height: 1.2; }
+    .curr-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+    .curr-tag { font-size: 10px; padding: 2px 8px; border-radius: 4px; background: var(--ds-gray-200); color: var(--accents-5); border: 1px solid var(--accents-2); }
+
+    /* Founders */
+    .founders-2col { display: grid; grid-template-columns: 1fr 1fr; gap: var(--geist-space-6x); }
+    .founder-card { background: var(--ds-background-100); border: 1px solid var(--accents-2); border-radius: var(--geist-marketing-radius); padding: 20px; display: flex; gap: 16px; align-items: flex-start; }
+    .founder-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 1px solid var(--accents-2); }
+    .founder-name { font-size: 14px; font-weight: 700; color: var(--geist-foreground); }
+    .founder-role { font-size: 11px; color: var(--ds-blue-900); font-weight: 600; margin-bottom: 6px; }
+    .founder-items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+    .founder-items li { font-size: 11px; color: var(--accents-4); display: flex; align-items: flex-start; gap: 5px; line-height: 1.4; }
+    .founder-items li::before { content: "·"; color: var(--accents-3); }
+    .founder-li-link { font-size: 11px; color: var(--ds-blue-900); display: inline-flex; align-items: center; gap: 3px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <img src="assets/logo-xpiria.png" alt="XPIRIA">
+    </a>
+    <ul class="nav-links">
+      <li><a href="#solucoes">Soluções</a></li>
+      <li><a href="#aprender">Aprenda</a></li>
+      <li><a href="#mentores">Quem Somos</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="https://xpiria.dev/blog">Blog</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="https://wa.me/5541985037379" class="btn-nav">Entrar</a>
+      <a href="https://wa.me/5541985037379" class="btn-fill">Fale Conosco →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="hero">
+  <div class="wrap">
+    <div class="hero-new-badge">
+      <span class="hero-new-dot"></span>
+      IA & Automação para Negócios · XPIRIA
+    </div>
+    <h1>Automatize com IA: <span class="hero-inline-badge">Aprenda</span><br>ou Deixe com a Gente</h1>
+    <p class="hero-sub">Dois caminhos, um objetivo: eficiência e crescimento para o seu negócio com agentes de IA e automações inteligentes.</p>
+    <div class="hero-integrations">
+      <span class="integration-chip"><span class="integration-dot" style="background:#7ee787"></span>N8N</span>
+      <span class="integration-chip"><span class="integration-dot" style="background:#79c0ff"></span>OpenAI / Claude</span>
+      <span class="integration-chip"><span class="integration-dot" style="background:#d2a8ff"></span>WhatsApp Business</span>
+      <span class="integration-chip"><span class="integration-dot" style="background:#ffa657"></span>Supabase</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5541985037379" class="btn-fill-pill-lg">Quero Aprender →</a>
+      <a href="https://wa.me/5541985037379" class="btn-outline-pill-lg">Preciso de uma Solução</a>
+    </div>
+    <div class="hero-proof">
+      <span class="proof-item"><span class="proof-check">✓</span>+3000 pessoas treinadas</span>
+      <span class="proof-item"><span class="proof-check">✓</span>+200 projetos entregues</span>
+      <span class="proof-item"><span class="proof-check">✓</span>Comunidade ativa</span>
+    </div>
+
+    <!-- Two code panels -->
+    <div class="hero-panels">
+      <div class="hero-panel">
+        <div class="hero-panel-header">
+          <div class="cdot cd-r"></div><div class="cdot cd-y"></div><div class="cdot cd-g"></div>
+          <span class="hero-panel-title">automacao-atendimento.js</span>
+        </div>
+        <div class="hero-panel-body">
+          <div><span class="code-keyword">import</span> <span class="code-string">{ agente }</span> <span class="code-keyword">from</span> <span class="code-string">'xpiria/agents'</span></div>
+          <div>&nbsp;</div>
+          <div><span class="code-comment">// Agente de atendimento 24/7</span></div>
+          <div><span class="code-keyword">const</span> <span class="code-var">atendimento</span> = <span class="code-keyword">await</span> <span class="code-func">agente</span>.create({'{'}</div>
+          <div>&nbsp;&nbsp;<span class="code-string">modelo</span>: <span class="code-string">'gpt-4o'</span>,</div>
+          <div>&nbsp;&nbsp;<span class="code-string">canal</span>: <span class="code-string">'whatsapp'</span>,</div>
+          <div>&nbsp;&nbsp;<span class="code-string">horario</span>: <span class="code-string">'24/7'</span>,</div>
+          <div>&nbsp;&nbsp;<span class="code-string">qualificaLead</span>: <span class="code-pink">true</span></div>
+          <div>{'}'}</div>
+          <div>&nbsp;</div>
+          <div><span class="code-green">✓ Ativo — 847 mensagens processadas hoje</span></div>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="hero-panel-header">
+          <div class="cdot cd-r"></div><div class="cdot cd-y"></div><div class="cdot cd-g"></div>
+          <span class="hero-panel-title">workflow-cobranca.json</span>
+        </div>
+        <div class="hero-panel-body">
+          <div><span class="code-comment">// N8N Workflow — Cobrança Automatizada</span></div>
+          <div>&nbsp;</div>
+          <div><span class="code-string">"nodes"</span>: [</div>
+          <div>&nbsp;&nbsp;{'{'} <span class="code-string">"type"</span>: <span class="code-string">"trigger.cron"</span>, <span class="code-string">"at"</span>: <span class="code-string">"9:00"</span> {'}'},</div>
+          <div>&nbsp;&nbsp;{'{'} <span class="code-string">"type"</span>: <span class="code-string">"crm.busca_inadimplentes"</span> {'}'},</div>
+          <div>&nbsp;&nbsp;{'{'} <span class="code-string">"type"</span>: <span class="code-string">"ia.gera_mensagem"</span> {'}'},</div>
+          <div>&nbsp;&nbsp;{'{'} <span class="code-string">"type"</span>: <span class="code-string">"whatsapp.envia"</span> {'}'}</div>
+          <div>]</div>
+          <div>&nbsp;</div>
+          <div><span class="code-green">✓ 3 execuções hoje · 0 erros · ROI +50%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION: PROBLEMA / CONFIABILITY ── -->
+<section class="section" id="problema">
+  <div class="wrap">
+    <div class="feat-row" style="align-items:center;">
+      <div class="feat-text-block">
+        <p class="s-label">O Problema</p>
+        <h2 class="s-h2">Você está perdendo<br>tempo e dinheiro</h2>
+        <p class="s-p">Enquanto você faz tarefas manuais repetitivas, seus concorrentes estão automatizando processos com Inteligência Artificial.</p>
+        <ul class="feat-bullets">
+          <li>Horas gastas em trabalho manual que poderia ser automatizado</li>
+          <li>Equipe sobrecarregada com processos ineficientes</li>
+          <li>Crescimento limitado pela capacidade humana</li>
+          <li>Concorrência avançando com IA</li>
+        </ul>
+        <a href="#solucoes" class="feat-cta">Ver as soluções →</a>
+      </div>
+      <!-- Before/After card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="cdot cd-r"></div><div class="cdot cd-y"></div><div class="cdot cd-g"></div>
+          <span class="card-title">Antes vs. Depois da XPIRIA</span>
+        </div>
+        <div style="padding:20px;">
+          <div class="ba-wrap">
+            <div>
+              <div class="ba-col-title" style="color:#ff7b72;">✕ Sem XPIRIA</div>
+              <ul class="ba-items">
+                <li style="color:#ff7b72;"><span style="font-size:12px;color:#444">✕</span> Processos manuais</li>
+                <li><span style="font-size:12px;color:#444">✕</span> Semanas para implementar</li>
+                <li><span style="font-size:12px;color:#444">✕</span> Difícil de escalar</li>
+                <li><span style="font-size:12px;color:#444">✕</span> Tentativa e erro</li>
+                <li><span style="font-size:12px;color:#444">✕</span> Custos altos</li>
+                <li><span style="font-size:12px;color:#444">✕</span> Equipe sobrecarregada</li>
+              </ul>
+            </div>
+            <div>
+              <div class="ba-col-title" style="color:#7ee787;">✓ Com XPIRIA</div>
+              <ul class="ba-items">
+                <li><span style="font-size:12px;color:#7ee787">✓</span> Automação inteligente</li>
+                <li><span style="font-size:12px;color:#7ee787">✓</span> Dias para implementar</li>
+                <li><span style="font-size:12px;color:#7ee787">✓</span> Escalabilidade garantida</li>
+                <li><span style="font-size:12px;color:#7ee787">✓</span> Suporte especializado</li>
+                <li><span style="font-size:12px;color:#7ee787">✓</span> Economia de 50%</li>
+                <li><span style="font-size:12px;color:#7ee787">✓</span> Time no estratégico</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION: IA FEATURES ── -->
+<section class="section" id="solucoes" style="padding-top:0;">
+  <div class="wrap">
+    <p class="s-label s-h2-center" style="text-align:center;">O que você terá acesso</p>
+    <h2 class="s-h2 s-h2-center">Tecnologia que trabalha<br>24/7 por você</h2>
+    <p class="s-p s-p-center">Seja aprendendo conosco ou com nossa equipe desenvolvendo para você, essas são as soluções que vão transformar seu negócio.</p>
+    <div class="feature-grid-3">
+      <div class="feat-card">
+        <div class="feat-card-icon">🤖</div>
+        <div class="feat-card-title">Agentes de IA</div>
+        <div class="feat-card-desc">Assistentes virtuais que entendem, decidem e executam tarefas automaticamente</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">⚙️</div>
+        <div class="feat-card-title">Automações com N8N</div>
+        <div class="feat-card-desc">Conecte ferramentas e sistemas sem escrever código complexo</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">🔗</div>
+        <div class="feat-card-title">Integração Instantânea</div>
+        <div class="feat-card-desc">WhatsApp, Email, CRM, APIs — tudo funcionando junto de forma inteligente</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">📈</div>
+        <div class="feat-card-title">Resultados Rápidos</div>
+        <div class="feat-card-desc">Implemente em dias, não meses. Veja o ROI desde a primeira semana</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">💬</div>
+        <div class="feat-card-title">Atendimento 24/7</div>
+        <div class="feat-card-desc">Chatbots com IA que qualificam leads e respondem clientes a qualquer hora</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-card-icon">📊</div>
+        <div class="feat-card-title">Análise de Dados</div>
+        <div class="feat-card-desc">Dashboards inteligentes, insights automáticos, relatórios que geram ação</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION: INSPECT (trace timeline) ── -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="feat-row" style="align-items:center;">
+      <div class="feat-text-block">
+        <p class="s-label">Transparência Total</p>
+        <h2 class="s-h2">Inspecione cada<br>automação em tempo real</h2>
+        <p class="s-p">Acompanhe cada etapa do seu workflow: desde o trigger até a entrega final. Logs, métricas e alertas num só lugar.</p>
+        <div class="info-2col" style="margin-top:0;gap:24px;">
+          <div>
+            <div class="info-block-title">Logs completos</div>
+            <div class="info-block-desc" style="margin-bottom:0;font-size:12px;">Cada execução registrada com timestamp e status</div>
+          </div>
+          <div>
+            <div class="info-block-title">Alertas inteligentes</div>
+            <div class="info-block-desc" style="margin-bottom:0;font-size:12px;">Notificações imediatas quando algo precisa de atenção</div>
+          </div>
+        </div>
+      </div>
+      <!-- Trace visualization -->
+      <div class="trace-container">
+        <div class="trace-header">
+          <span>Execução #847 — Atendimento WhatsApp</span>
+          <span style="color:#7ee787">✓ Sucesso — 1.2s</span>
+        </div>
+        <div class="trace-row">
+          <span class="trace-label">whatsapp trigger</span>
+          <div class="trace-bar-wrap">
+            <div class="trace-bar" style="width:22%;background:linear-gradient(90deg,oklch(59% .24 255),oklch(75% .19 190));left:0"></div>
+          </div>
+          <span class="trace-time">120ms</span>
+        </div>
+        <div class="trace-row">
+          <span class="trace-label">intent classifier</span>
+          <div class="trace-bar-wrap">
+            <div class="trace-bar" style="width:30%;background:linear-gradient(90deg,oklch(49% .27 300),oklch(64% .29 2));left:22%"></div>
+          </div>
+          <span class="trace-time">340ms</span>
+        </div>
+        <div class="trace-row">
+          <span class="trace-label">ai response gen</span>
+          <div class="trace-bar-wrap">
+            <div class="trace-bar" style="width:32%;background:linear-gradient(90deg,oklch(55% .18 290),oklch(70% .22 340));left:52%"></div>
+          </div>
+          <span class="trace-time">510ms</span>
+        </div>
+        <div class="trace-row">
+          <span class="trace-label">crm update</span>
+          <div class="trace-bar-wrap">
+            <div class="trace-bar" style="width:10%;background:linear-gradient(90deg,oklch(55% .15 150),oklch(70% .2 150));left:84%"></div>
+          </div>
+          <span class="trace-time">180ms</span>
+        </div>
+        <div class="trace-row">
+          <span class="trace-label">send reply</span>
+          <div class="trace-bar-wrap">
+            <div class="trace-bar" style="width:6%;background:linear-gradient(90deg,oklch(67% .27 25),oklch(86% .2 91));left:94%"></div>
+          </div>
+          <span class="trace-time">50ms</span>
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--accents-2);display:flex;gap:20px;">
+          <span style="font-size:11px;color:var(--accents-4)">847 execuções hoje</span>
+          <span style="font-size:11px;color:var(--accents-4)">0 erros</span>
+          <span style="font-size:11px;color:#7ee787">Tempo médio: 1.2s</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTION: TWO PATHS ── -->
+<section class="section" id="aprender">
+  <div class="wrap">
+    <p class="s-label s-h2-center" style="text-align:center;">Escolha seu Caminho</p>
+    <h2 class="s-h2 s-h2-center">Dois Caminhos, Um Objetivo</h2>
+    <p class="s-p s-p-center">Não importa qual você escolha — o resultado é eficiência e crescimento.</p>
+    <div class="path-choice">
+      <div class="path-card">
+        <div class="path-num">Caminho 1</div>
+        <div class="path-title">Aprenda com a Gente</div>
+        <div class="path-desc">Pare de depender de terceiros. Desenvolva autonomia com mentoria, aulas e comunidade ativa.</div>
+        <div class="curr-tags">
+          <span class="curr-tag">N8N</span>
+          <span class="curr-tag">Agentes IA</span>
+          <span class="curr-tag">SQL / Supabase</span>
+          <span class="curr-tag">APIs</span>
+          <span class="curr-tag">Claude / ChatGPT</span>
+          <span class="curr-tag">Git</span>
+        </div>
+        <ul class="path-items">
+          <li>Mentoria individual com especialistas</li>
+          <li>Aulas gravadas + projetos reais</li>
+          <li>Networking exclusivo e comunidade ativa</li>
+          <li>Nunca mais refém de desenvolvedores</li>
+        </ul>
+        <a href="https://wa.me/5541985037379" class="btn-fill-lg">Quero Desenvolver Autonomia →</a>
+      </div>
+      <div class="path-card">
+        <div class="path-num">Caminho 2</div>
+        <div class="path-title">Desenvolvemos para Você</div>
+        <div class="path-desc">Focamos na tecnologia enquanto você foca no negócio. Soluções sob medida entregues em semanas.</div>
+        <ul class="path-items">
+          <li>Automações de atendimento — chatbots IA 24/7</li>
+          <li>CRM sob medida + gestão de leads</li>
+          <li>Dashboards e análise de dados</li>
+          <li>Sistemas Web & Apps Móveis completos</li>
+        </ul>
+        <div style="margin-bottom:16px;padding:12px;background:var(--ds-gray-100);border-radius:6px;border:1px solid var(--accents-2);">
+          <div style="font-size:11px;color:var(--accents-4);margin-bottom:6px;">Experiência comprovada:</div>
+          <div style="display:flex;gap:16px;">
+            <span style="font-size:12px;color:var(--accents-6)"><strong style="color:var(--geist-foreground)">+20</strong> anos exp.</span>
+            <span style="font-size:12px;color:var(--accents-6)"><strong style="color:var(--geist-foreground)">50+</strong> projetos</span>
+            <span style="font-size:12px;color:var(--accents-6)">Tramontina · Berlanda</span>
+          </div>
+        </div>
+        <a href="https://wa.me/5541985037379" class="btn-outline-lg">Quero uma Solução Sob Medida →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<div style="padding:0 0 64px;" id="resultados">
+  <div class="wrap">
+    <div class="stats-row">
+      <div style="text-align:center;"><div class="stat-n">80%</div><div class="stat-l">Redução de tempo em tarefas manuais</div></div>
+      <div style="text-align:center;"><div class="stat-n">3x</div><div class="stat-l">Aumento de produtividade</div></div>
+      <div style="text-align:center;"><div class="stat-n">50%</div><div class="stat-l">Economia em custos operacionais</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SECTION: FOUNDERS ── -->
+<section class="section" style="padding-top:0;" id="mentores">
+  <div class="wrap">
+    <div class="feat-row" style="align-items:start;gap:64px;">
+      <div class="feat-text-block">
+        <p class="s-label">Seus Mentores</p>
+        <h2 class="s-h2">Aprenda com<br>quem já construiu</h2>
+        <p class="s-p">Combinação única de décadas de experiência em desenvolvimento com expertise de ponta em Inteligência Artificial.</p>
+        <ul class="feat-bullets">
+          <li>Tecnologia construída para Tramontina, Carmen Steffens, Berlanda, Madeira Madeira e outras grandes marcas</li>
+          <li>+20 anos de experiência em e-commerce e desenvolvimento</li>
+          <li>Referências em N8N e automações de negócios</li>
+          <li>Founders da Easyvox — SaaS de IA para atendimento</li>
+        </ul>
+        <a href="https://wa.me/5541985037379" class="feat-cta">Conversar com um mentor →</a>
+      </div>
+      <div>
+        <div class="founders-2col">
+          <div class="founder-card">
+            <img src="assets/bruno-afonso.png" alt="Bruno Afonso" class="founder-photo">
+            <div>
+              <div class="founder-name">Bruno Afonso</div>
+              <div class="founder-role">XPIRIA Co-Founder</div>
+              <ul class="founder-items">
+                <li>Especialista em Stacks de Dev</li>
+                <li>+20 anos em e-commerce</li>
+                <li>Tramontina · Carmen Steffens</li>
+                <li>Easyvox Founder</li>
+              </ul>
+              <a href="https://www.linkedin.com/in/brunoafonso/" class="founder-li-link">LinkedIn →</a>
+            </div>
+          </div>
+          <div class="founder-card">
+            <img src="assets/pedro-mallet.png" alt="Pedro Mallet" class="founder-photo">
+            <div>
+              <div class="founder-name">Pedro Mallet</div>
+              <div class="founder-role">XPIRIA Co-Founder</div>
+              <ul class="founder-items">
+                <li>Especialista em N8N</li>
+                <li>Referência em IA aplicada</li>
+                <li>Easyvox Founder</li>
+              </ul>
+              <a href="https://www.linkedin.com/in/pedromallet/" class="founder-li-link">LinkedIn →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <p class="s-label" style="text-align:center;">Resultados</p>
+    <h2 class="s-h2 s-h2-center">O que nossos alunos e clientes dizem</h2>
+    <p class="s-p s-p-center">Histórias de quem aprendeu conosco e de quem confiou em nossas soluções.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <span class="testi-badge testi-badge-aluno">Aluno</span>
+        <div class="testi-highlight">⏱️ 80% menos tempo</div>
+        <p class="testi-q">"Em 2 semanas do workshop, automatizei processos que antes tomavam 4 horas do meu dia. Hoje tenho autonomia total."</p>
+        <div class="testi-author"><div class="testi-av">JS</div><div><div class="testi-name">João Silva</div><div class="testi-role">CEO, TechStartup</div></div></div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-badge testi-badge-aluno">Aluno</span>
+        <div class="testi-highlight">📈 3x mais produtivo</div>
+        <p class="testi-q">"A mentoria me deu a visão estratégica que faltava. Aprendi a pensar automação como diferencial competitivo."</p>
+        <div class="testi-author"><div class="testi-av">MS</div><div><div class="testi-name">Maria Santos</div><div class="testi-role">Gerente de Operações</div></div></div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-badge testi-badge-aluno">Aluno</span>
+        <div class="testi-highlight">🤖 5 agentes criados</div>
+        <p class="testi-q">"Saí do zero para criar meus próprios agentes de IA. O suporte da comunidade é incrível."</p>
+        <div class="testi-author"><div class="testi-av">LO</div><div><div class="testi-name">Lucas Oliveira</div><div class="testi-role">Empreendedor Digital</div></div></div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-badge testi-badge-aluno">Aluno</span>
+        <div class="testi-highlight">🎯 ROI em 1 semana</div>
+        <p class="testi-q">"A didática do Bruno é excepcional. Conceitos complexos ficam simples e aplicáveis no mesmo dia."</p>
+        <div class="testi-author"><div class="testi-av">AC</div><div><div class="testi-name">Ana Paula Costa</div><div class="testi-role">Product Manager</div></div></div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-badge testi-badge-cliente">Cliente</span>
+        <div class="testi-highlight">📞 70% menos chamadas</div>
+        <p class="testi-q">"A XPIRIA desenvolveu nosso sistema de atendimento com IA. Reduzimos 70% das chamadas manuais no primeiro mês."</p>
+        <div class="testi-author"><div class="testi-av">CM</div><div><div class="testi-name">Carlos Mendes</div><div class="testi-role">Diretor, Clínica Premium</div></div></div>
+      </div>
+      <div class="testi-card">
+        <span class="testi-badge testi-badge-cliente">Cliente</span>
+        <div class="testi-highlight">💰 ROI em 2 meses</div>
+        <p class="testi-q">"Nosso chatbot agora resolve 85% das dúvidas sem intervenção humana. Investimento que se pagou em 2 meses."</p>
+        <div class="testi-author"><div class="testi-av">RS</div><div><div class="testi-name">Ricardo Souza</div><div class="testi-role">CEO, Imobiliária Digital</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SECTORS ── -->
+<section class="section-sm">
+  <div class="wrap">
+    <p class="s-label" style="text-align:center;">Onde Atuamos</p>
+    <h2 class="s-h2 s-h2-center" style="font-size:32px;">Setores que Atendemos</h2>
+    <p class="s-p s-p-center" style="margin-bottom:32px;">Desenvolvemos soluções personalizadas para diversos segmentos.</p>
+    <div class="sector-grid">
+      <div class="sector-chip"><div class="sector-chip-name">E-commerce</div><div class="sector-chip-desc">Plataformas e automações de vendas</div></div>
+      <div class="sector-chip"><div class="sector-chip-name">Clínicas</div><div class="sector-chip-desc">Agendamentos e prontuários digitais</div></div>
+      <div class="sector-chip"><div class="sector-chip-name">Restaurantes</div><div class="sector-chip-desc">Delivery e automação de pedidos</div></div>
+      <div class="sector-chip"><div class="sector-chip-name">Cobranças</div><div class="sector-chip-desc">Régua automatizada</div></div>
+      <div class="sector-chip"><div class="sector-chip-name">SAC & Suporte</div><div class="sector-chip-desc">Chatbots 24/7 multicanal</div></div>
+      <div class="sector-chip"><div class="sector-chip-name">Pré-vendas</div><div class="sector-chip-desc">Qualificação automática de leads</div></div>
+      <div class="sector-chip"><div class="sector-chip-name">Imobiliárias</div><div class="sector-chip-desc">Atendimento automatizado</div></div>
+      <div class="sector-chip"><div class="sector-chip-name">Infoprodutores</div><div class="sector-chip-desc">Funis de vendas e alunos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section class="section-sm" id="faq">
+  <div class="wrap">
+    <p class="s-label" style="text-align:center;">FAQ</p>
+    <h2 class="s-h2 s-h2-center" style="font-size:32px;margin-bottom:40px;">Perguntas Respondidas</h2>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Preciso ter equipe técnica para contratar a XPIRIA?</div></div>
+      <div class="faq-item"><div class="faq-q">Quanto tempo leva uma implementação?</div></div>
+      <div class="faq-item"><div class="faq-q">O que está incluso na mentoria?</div></div>
+      <div class="faq-item"><div class="faq-q">Vocês desenvolvem para o meu segmento?</div></div>
+      <div class="faq-item"><div class="faq-q">Vocês fazem automações com CRM, ERP, Calendários?</div></div>
+      <div class="faq-item"><div class="faq-q">Como funciona o suporte após a entrega?</div></div>
+      <div class="faq-item"><div class="faq-q">Qual o investimento para começar?</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GET STARTED ── -->
+<section class="section-sm" style="border-top:1px solid var(--accents-2);">
+  <div class="wrap">
+    <p class="s-label" style="text-align:center;">Próximo Passo</p>
+    <h2 class="s-h2 s-h2-center" style="font-size:36px;">Qual é o seu próximo passo?</h2>
+    <p class="s-p s-p-center">Independente do caminho, tudo começa com uma conversa para entender seu momento.</p>
+    <div class="get-started-grid">
+      <div class="gs-card">
+        <div class="gs-icon">🎓</div>
+        <div class="gs-title">Comece a Aprender Agora</div>
+        <div class="gs-desc">Mentoria, aulas e comunidade. Desenvolva autonomia em IA e automações.</div>
+        <a href="https://wa.me/5541985037379" class="btn-fill-lg">Quero Desenvolver Autonomia →</a>
+      </div>
+      <div class="gs-card">
+        <div class="gs-icon">⚡</div>
+        <div class="gs-title">Quero uma Solução Pronta</div>
+        <div class="gs-desc">Nossa equipe constrói sua solução enquanto você foca no negócio.</div>
+        <a href="https://wa.me/5541985037379" class="btn-outline-lg">Quero uma Solução Sob Medida →</a>
+      </div>
+      <div class="gs-card">
+        <div class="gs-icon">💬</div>
+        <div class="gs-title">Agende uma Conversa</div>
+        <div class="gs-desc">Sem compromisso. Análise personalizada. Resposta em 24h.</div>
+        <a href="https://wa.me/5541985037379" class="btn-outline-lg">Fale com a Equipe →</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px;display:flex;gap:24px;justify-content:center;">
+      <span style="font-size:13px;color:var(--accents-4)">✓ Sem compromisso</span>
+      <span style="font-size:13px;color:var(--accents-4)">✓ Resposta em 24h</span>
+      <span style="font-size:13px;color:var(--accents-4)">✓ Análise personalizada</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img src="assets/logo-xpiria.png" alt="XPIRIA" style="height:24px;">
+        <p class="footer-tagline">AI & Automação para Negócios.<br>Avenida Paulista, 1636 — Conj. 04, Andar 15<br>São Paulo - SP, 01310-200</p>
+      </div>
+      <div>
+        <div class="footer-col-h">Soluções</div>
+        <ul class="footer-links">
+          <li><a href="#aprender">Aprenda com a Gente</a></li>
+          <li><a href="#solucoes">Solução Sob Medida</a></li>
+          <li><a href="#solucoes">Agentes de IA</a></li>
+          <li><a href="#solucoes">Automações N8N</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-h">Empresa</div>
+        <ul class="footer-links">
+          <li><a href="#mentores">Quem Somos</a></li>
+          <li><a href="https://xpiria.dev/blog">Blog</a></li>
+          <li><a href="#resultados">Resultados</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-h">Contato</div>
+        <ul class="footer-links">
+          <li><a href="tel:+5541985037379">(41) 9 8503-7379</a></li>
+          <li><a href="https://wa.me/5541985037379">WhatsApp</a></li>
+          <li><a href="https://instagram.com/xpiria.ai">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@xpiria-AI">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <p class="footer-bot-p">© 2024 XPIRIA · Xpiria Ai Solutions Ltda · CNPJ: 60.184.707/0001-27</p>
+      <div class="footer-socials">
+        <a href="https://xpiria.dev/termos">Termos</a>
+        <a href="https://xpiria.dev/privacidade">Privacidade</a>
+        <a href="https://instagram.com/xpiria.ai">Instagram</a>
+        <a href="https://www.youtube.com/@xpiria-AI">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
