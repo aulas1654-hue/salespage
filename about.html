@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quem Somos — XPIRIA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ── Linear CSS tokens (verbatim from index.html) ── */
+    :root {
+      --header-height: 72px;
+      --header-blur: 20px;
+      --page-padding-inline: 24px;
+      --page-padding-block: 64px;
+      --homepage-outer-padding: 46px;
+      --homepage-max-width: calc(1344px + var(--homepage-outer-padding) * 2);
+      --homepage-padding-inset: 32px;
+      --grid-columns: 12;
+      --radius-4: 4px;
+      --radius-6: 6px;
+      --radius-8: 8px;
+      --radius-12: 12px;
+      --radius-16: 16px;
+      --radius-24: 24px;
+      --radius-rounded: 9999px;
+      --font-weight-light: 300;
+      --font-weight-normal: 400;
+      --font-weight-medium: 510;
+      --font-weight-semibold: 590;
+      --font-weight-bold: 680;
+      --speed-regularTransition: 0.25s;
+      --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+      --title-7-size: 3.5rem;
+      --title-7-line-height: 1.1;
+      --title-7-letter-spacing: -0.022em;
+      --title-6-size: 3rem;
+      --title-6-line-height: 1;
+      --title-6-letter-spacing: -0.022em;
+      --title-5-size: 2.5rem;
+      --title-5-line-height: 1.1;
+      --title-5-letter-spacing: -0.022em;
+      --title-4-size: 2rem;
+      --title-4-line-height: 1.125;
+      --title-4-letter-spacing: -0.022em;
+      --text-regular-size: 0.9375rem;
+      --text-regular-line-height: 1.6;
+      --text-regular-letter-spacing: -0.011em;
+      --text-small-size: 0.875rem;
+      --text-small-line-height: 1.5;
+      --text-mini-size: 0.8125rem;
+      --text-mini-line-height: 1.5;
+      --color-bg-primary: #08090a;
+      --color-bg-secondary: #1c1c1f;
+      --color-bg-tertiary: #232326;
+      --color-bg-quaternary: #28282c;
+      --color-bg-marketing: #010102;
+      --color-bg-panel: #0f1011;
+      --color-border-primary: #23252a;
+      --color-border-secondary: #34343a;
+      --color-border-tertiary: #3e3e44;
+      --color-border-translucent: rgba(255, 255, 255, 0.05);
+      --color-border-translucent-strong: rgba(255, 255, 255, 0.08);
+      --color-text-primary: #f7f8f8;
+      --color-text-secondary: #d0d6e0;
+      --color-text-tertiary: #8a8f98;
+      --color-text-quaternary: #62666d;
+      --color-link-primary: #828fff;
+      --color-brand-bg: #5e6ad2;
+      --color-accent: #7170ff;
+      --color-accent-hover: #828fff;
+      --color-accent-tint: #18182f;
+      --color-indigo: #5e6ad2;
+      --color-line-primary: #37393a;
+      --color-line-secondary: #202122;
+      --shadow-low: 0px 2px 4px rgba(0, 0, 0, 0.1);
+      --shadow-medium: 0px 4px 24px rgba(0, 0, 0, 0.2);
+      --shadow-high: 0px 7px 32px rgba(0, 0, 0, 0.35);
+      --header-bg: rgba(11, 11, 11, 0.8);
+      --header-border: rgba(255, 255, 255, 0.08);
+      --font-regular: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    html, body {
+      background: var(--color-bg-primary);
+      font-family: var(--font-regular);
+      color: var(--color-text-primary);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      margin: 0;
+      line-height: 1.5;
+      font-size: var(--text-regular-size);
+      letter-spacing: var(--text-regular-letter-spacing);
+      color-scheme: dark;
+      font-feature-settings: "cv01", "ss03";
+      overflow-x: hidden;
+    }
+
+    * { box-sizing: border-box; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-height);
+      background: var(--header-bg);
+      backdrop-filter: blur(var(--header-blur));
+      -webkit-backdrop-filter: blur(var(--header-blur));
+      border-bottom: 1px solid var(--header-border);
+    }
+
+    .nav-inner {
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      padding: 0 var(--homepage-outer-padding);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo img { height: 26px; display: block; }
+
+    .nav-links {
+      display: flex;
+      gap: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-tertiary);
+      padding: 6px 14px;
+      font-weight: var(--font-weight-medium);
+      letter-spacing: -0.01em;
+      transition: color var(--speed-regularTransition) var(--ease-out-quint);
+    }
+
+    .nav-links a:hover { color: var(--color-text-primary); }
+    .nav-links a.active { color: var(--color-text-primary); }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
+    .btn-nav-ghost {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-tertiary);
+      padding: 6px 12px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color .2s;
+      font-weight: var(--font-weight-medium);
+    }
+
+    .btn-nav-ghost:hover { color: var(--color-text-primary); }
+
+    .btn-brand {
+      background: var(--color-brand-bg);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-6);
+      padding: 7px 16px;
+      font-size: var(--text-mini-size);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background .2s;
+      font-family: var(--font-regular);
+    }
+
+    .btn-brand:hover { background: var(--color-accent); }
+
+    .btn-brand-lg {
+      background: var(--color-brand-bg);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-8);
+      padding: 11px 22px;
+      font-size: var(--text-small-size);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .2s;
+      font-family: var(--font-regular);
+    }
+
+    .btn-brand-lg:hover { background: var(--color-accent); }
+
+    .btn-outline-lg {
+      background: transparent;
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-border-secondary);
+      border-radius: var(--radius-8);
+      padding: 11px 22px;
+      font-size: var(--text-small-size);
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color .2s;
+      font-family: var(--font-regular);
+    }
+
+    .btn-outline-lg:hover { border-color: var(--color-border-tertiary); }
+
+    /* ── LAYOUT HELPERS ── */
+    .wrap {
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      padding: 0 var(--homepage-outer-padding);
+    }
+
+    .feat-h2 {
+      font-size: var(--title-6-size);
+      font-weight: var(--font-weight-semibold);
+      line-height: var(--title-6-line-height);
+      letter-spacing: var(--title-6-letter-spacing);
+      color: var(--color-text-primary);
+      margin: 0 0 16px;
+    }
+
+    .feat-p {
+      font-size: var(--text-regular-size);
+      color: var(--color-text-tertiary);
+      line-height: 1.7;
+      margin: 0 0 32px;
+      letter-spacing: var(--text-regular-letter-spacing);
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--color-border-primary);
+      margin: 0;
+    }
+
+    /* ── HERO ── */
+    .about-hero {
+      padding: 96px var(--homepage-outer-padding) 80px;
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .about-hero-eyebrow {
+      font-size: var(--text-mini-size);
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--color-indigo);
+      margin-bottom: 20px;
+    }
+
+    .about-hero h1 {
+      font-size: 4.5rem;
+      font-weight: var(--font-weight-semibold);
+      line-height: 1.0;
+      letter-spacing: -0.022em;
+      color: var(--color-text-primary);
+      max-width: 820px;
+      margin: 0 0 24px;
+    }
+
+    .about-hero-sub {
+      font-size: 1.0625rem;
+      color: var(--color-text-tertiary);
+      max-width: 560px;
+      line-height: 1.65;
+      margin: 0 0 48px;
+      letter-spacing: -0.01em;
+    }
+
+    .about-hero-stats {
+      display: flex;
+      gap: 48px;
+      padding-top: 48px;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .about-stat-n {
+      font-size: 2.5rem;
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -0.03em;
+      color: var(--color-text-primary);
+      line-height: 1;
+    }
+
+    .about-stat-l {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-tertiary);
+      margin-top: 6px;
+    }
+
+    /* ── STORY ── */
+    .story-section {
+      padding: 96px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 80px;
+      align-items: start;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .story-prose p {
+      font-size: 1.0625rem;
+      color: var(--color-text-secondary);
+      line-height: 1.75;
+      letter-spacing: -0.013em;
+      font-weight: var(--font-weight-light);
+      margin: 0 0 20px;
+    }
+
+    .story-prose p:last-child { margin-bottom: 0; }
+
+    .story-prose strong {
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .story-highlight {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-12);
+      padding: 20px 24px;
+      margin-top: 32px;
+    }
+
+    .story-highlight-label {
+      font-size: 10px;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--color-text-quaternary);
+      margin-bottom: 10px;
+    }
+
+    .story-highlight-text {
+      font-size: var(--text-small-size);
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ── FOUNDERS ── */
+    .founders-section {
+      padding: 96px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 80px;
+      align-items: start;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .founders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .founder-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-12);
+      padding: 24px;
+    }
+
+    .founder-photo {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--color-border-secondary);
+      margin-bottom: 14px;
+    }
+
+    .founder-name {
+      font-size: 15px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: 2px;
+    }
+
+    .founder-role {
+      font-size: 11px;
+      color: var(--color-indigo);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 14px;
+    }
+
+    .founder-bullets {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .founder-bullets li {
+      font-size: 12px;
+      color: var(--color-text-quaternary);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.45;
+    }
+
+    .founder-bullets li::before {
+      content: "·";
+      color: var(--color-border-secondary);
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .founder-li {
+      font-size: 11px;
+      color: var(--color-link-primary);
+      display: inline-flex;
+      align-items: center;
+      margin-top: 12px;
+      transition: color .2s;
+    }
+
+    .founder-li:hover { color: #fff; }
+
+    /* ── TIMELINE ── */
+    .timeline-section {
+      padding: 96px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .timeline-header { margin-bottom: 56px; }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      left: 79px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--color-border-primary);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 32px;
+      padding: 24px 0;
+      position: relative;
+    }
+
+    .timeline-year {
+      font-size: var(--text-mini-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-indigo);
+      letter-spacing: .04em;
+      text-align: right;
+      padding-top: 2px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 74px;
+      top: 28px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--color-bg-primary);
+      border: 2px solid var(--color-indigo);
+    }
+
+    .timeline-content-wrap { padding-left: 20px; }
+
+    .timeline-title {
+      font-size: var(--text-small-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-desc {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      line-height: 1.55;
+    }
+
+    /* ── VALUES ── */
+    .values-section {
+      padding: 96px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .values-header { margin-bottom: 48px; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .value-card {
+      background: var(--color-bg-secondary);
+      border: 1px solid var(--color-border-primary);
+      border-radius: var(--radius-12);
+      padding: 28px;
+    }
+
+    .value-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-8);
+      border: 1px solid var(--color-border-primary);
+      background: var(--color-bg-panel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      font-size: 18px;
+    }
+
+    .value-title {
+      font-size: var(--text-small-size);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+      margin-bottom: 8px;
+    }
+
+    .value-desc {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      line-height: 1.6;
+    }
+
+    /* ── PRESS ── */
+    .press-section {
+      padding: 64px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      border-bottom: 1px solid var(--color-border-primary);
+    }
+
+    .press-label {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: 32px;
+    }
+
+    .press-logos {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .press-logo-text {
+      font-size: 15px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-quaternary);
+      letter-spacing: -0.01em;
+      opacity: .7;
+      transition: opacity .2s;
+    }
+
+    .press-logo-text:hover { opacity: 1; }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 80px var(--homepage-outer-padding);
+      max-width: var(--homepage-max-width);
+      margin: 0 auto;
+      text-align: center;
+      border-top: 1px solid var(--color-border-primary);
+    }
+
+    .cta-h2 {
+      font-size: var(--title-6-size);
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--title-6-letter-spacing);
+      color: var(--color-text-primary);
+      margin: 0 0 16px;
+      line-height: var(--title-6-line-height);
+    }
+
+    .cta-sub {
+      font-size: var(--text-regular-size);
+      color: var(--color-text-tertiary);
+      max-width: 500px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+
+    .cta-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .cta-trust { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+
+    .cta-trust-item {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cta-trust-item::before {
+      content: "✓";
+      color: var(--color-indigo);
+      font-size: 11px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--color-bg-primary);
+      border-top: 1px solid var(--color-border-primary);
+      padding: 60px var(--homepage-outer-padding) 32px;
+      max-width: 100%;
+    }
+
+    .footer-inner { max-width: var(--homepage-max-width); margin: 0 auto; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-tagline {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      margin-top: 14px;
+      line-height: 1.65;
+    }
+
+    .footer-col-h {
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-secondary);
+      margin-bottom: 14px;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: var(--text-mini-size);
+      color: var(--color-text-quaternary);
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--color-text-primary); }
+
+    .footer-bot {
+      border-top: 1px solid var(--color-border-primary);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bot-p { font-size: 12px; color: var(--color-text-quaternary); }
+
+    .footer-socials { display: flex; gap: 16px; }
+
+    .footer-socials a {
+      font-size: 12px;
+      color: var(--color-text-quaternary);
+      transition: color .2s;
+    }
+
+    .footer-socials a:hover { color: var(--color-text-primary); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s var(--ease-out-quint), transform 0.5s var(--ease-out-quint);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAVBAR ── -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="assets/logo-xpiria.png" alt="XPIRIA">
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html#solucoes">Soluções</a></li>
+        <li><a href="index.html#aprender">Aprenda</a></li>
+        <li><a href="about.html" class="active">Quem Somos</a></li>
+        <li><a href="index.html#resultados">Resultados</a></li>
+        <li><a href="https://xpiria.dev/blog">Blog</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <span class="btn-nav-ghost">Entrar</span>
+        <a href="https://wa.me/5541985037379" class="btn-brand">Fale Conosco</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HERO ── -->
+  <div class="about-hero" id="hero">
+    <div class="about-hero-eyebrow">Nossa História</div>
+    <h1>Construímos o futuro do trabalho inteligente</h1>
+    <p class="about-hero-sub">Nascemos da crença de que toda empresa merece operar com a eficiência de uma grande corporação — sem precisar de uma. IA e automação são o caminho.</p>
+    <div class="about-hero-stats">
+      <div>
+        <div class="about-stat-n">+3.000</div>
+        <div class="about-stat-l">pessoas treinadas</div>
+      </div>
+      <div>
+        <div class="about-stat-n">50+</div>
+        <div class="about-stat-l">projetos entregues</div>
+      </div>
+      <div>
+        <div class="about-stat-n">+20</div>
+        <div class="about-stat-l">anos de experiência combinada</div>
+      </div>
+      <div>
+        <div class="about-stat-n">2</div>
+        <div class="about-stat-l">founders, uma visão</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── STORY ── -->
+  <div class="story-section" id="historia">
+    <div class="feat-text">
+      <h2 class="feat-h2">De onde viemos</h2>
+      <p class="feat-p" style="max-width:360px;">Duas décadas de experiência convergiram em um projeto com propósito claro: democratizar a automação inteligente para negócios brasileiros.</p>
+    </div>
+    <div>
+      <div class="story-prose">
+        <p>A XPIRIA nasceu da frustração de ver empresas excelentes limitadas por processos manuais e tecnologia inacessível. <strong>Bruno Afonso</strong> passava mais de 20 anos construindo soluções digitais para gigantes como Tramontina e Carmen Steffens, enquanto <strong>Pedro Mallet</strong> se tornava uma referência nacional em automações com N8N e agentes de IA.</p>
+        <p>Em 2023, os dois fundadores perceberam que as mesmas ferramentas que transformavam corporações multinacionais estavam finalmente ao alcance de qualquer negócio — faltava apenas alguém para conectar esse potencial com a realidade das empresas brasileiras.</p>
+        <p>A XPIRIA surgiu com esse propósito duplo: <strong>ensinar quem quer aprender</strong> e <strong>construir para quem precisa de solução agora</strong>. Dois caminhos, um objetivo — eficiência e crescimento com IA.</p>
+      </div>
+      <div class="story-highlight">
+        <div class="story-highlight-label">Marco fundador</div>
+        <div class="story-highlight-text">Da Easyvox — nosso SaaS de IA para atendimento — nasceu a XPIRIA: uma empresa que vai além do produto e forma o ecossistema completo de IA aplicada ao negócio.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOUNDERS ── -->
+  <div class="founders-section" id="founders">
+    <div class="feat-text">
+      <h2 class="feat-h2">Quem está por trás</h2>
+      <p class="feat-p" style="max-width:360px;">Experiência real, não teórica. Nossos founders já construíram o que ensinam e ensinam o que constroem.</p>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;">
+        <li style="font-size:var(--text-small-size);color:var(--color-text-tertiary);display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
+          <span style="color:var(--color-indigo);flex-shrink:0;">→</span>
+          Tecnologia para Tramontina, Carmen Steffens, Berlanda, Madeira Madeira
+        </li>
+        <li style="font-size:var(--text-small-size);color:var(--color-text-tertiary);display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
+          <span style="color:var(--color-indigo);flex-shrink:0;">→</span>
+          +20 anos de experiência em e-commerce e desenvolvimento
+        </li>
+        <li style="font-size:var(--text-small-size);color:var(--color-text-tertiary);display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
+          <span style="color:var(--color-indigo);flex-shrink:0;">→</span>
+          Referências em N8N e automações de negócios
+        </li>
+        <li style="font-size:var(--text-small-size);color:var(--color-text-tertiary);display:flex;align-items:flex-start;gap:8px;line-height:1.5;">
+          <span style="color:var(--color-indigo);flex-shrink:0;">→</span>
+          Founders da Easyvox — SaaS de IA para atendimento
+        </li>
+      </ul>
+    </div>
+    <div class="founders-grid">
+      <div class="founder-card">
+        <img src="assets/bruno-afonso.png" alt="Bruno Afonso" class="founder-photo">
+        <div class="founder-name">Bruno Afonso</div>
+        <div class="founder-role">XPIRIA Co-Founder</div>
+        <ul class="founder-bullets">
+          <li>Especialista em Stacks de Dev</li>
+          <li>+20 anos em e-commerce</li>
+          <li>Tramontina · Carmen Steffens · Berlanda</li>
+          <li>Easyvox Founder</li>
+        </ul>
+        <a href="https://www.linkedin.com/in/brunoafonso/" class="founder-li">LinkedIn →</a>
+      </div>
+      <div class="founder-card">
+        <img src="assets/pedro-mallet.png" alt="Pedro Mallet" class="founder-photo">
+        <div class="founder-name">Pedro Mallet</div>
+        <div class="founder-role">XPIRIA Co-Founder</div>
+        <ul class="founder-bullets">
+          <li>Especialista em N8N e Automações</li>
+          <li>Referência em IA aplicada</li>
+          <li>Easyvox Founder</li>
+        </ul>
+        <a href="https://www.linkedin.com/in/pedromallet/" class="founder-li">LinkedIn →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TIMELINE ── -->
+  <div class="timeline-section" id="timeline">
+    <div class="timeline-header">
+      <h2 class="feat-h2">Marcos da nossa jornada</h2>
+      <p class="feat-p" style="max-width:520px;">De projetos corporativos a uma empresa de educação e soluções em IA, cada etapa foi um aprendizado que trouxemos para nossos clientes.</p>
+    </div>
+    <div class="timeline-list">
+      <div class="timeline-item">
+        <div class="timeline-year">2003</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content-wrap">
+          <div class="timeline-title">Início no e-commerce brasileiro</div>
+          <div class="timeline-desc">Bruno Afonso começa a construir plataformas digitais para as maiores marcas do varejo nacional, incluindo Tramontina e Carmen Steffens.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2019</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content-wrap">
+          <div class="timeline-title">Convergência com IA e automação</div>
+          <div class="timeline-desc">Pedro Mallet torna-se referência nacional em automações com N8N, enquanto as ferramentas de IA começam a transformar o mercado.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content-wrap">
+          <div class="timeline-title">Fundação da Easyvox</div>
+          <div class="timeline-desc">Bruno e Pedro unem forças no SaaS de IA para atendimento automatizado — a semente da XPIRIA nasce aqui.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content-wrap">
+          <div class="timeline-title">Lançamento da XPIRIA</div>
+          <div class="timeline-desc">A XPIRIA é fundada com a missão dupla: ensinar quem quer aprender e construir para quem precisa de solução. Primeiros +500 alunos e 20 projetos entregues.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content-wrap">
+          <div class="timeline-title">Expansão e parceria Meta</div>
+          <div class="timeline-desc">Tornamo-nos Meta Tech Provider e ultrapassamos 3.000 pessoas treinadas. A comunidade XPIRIA se consolida como referência em IA aplicada no Brasil.</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-dot" style="border-color:var(--color-accent);background:var(--color-accent-tint);"></div>
+        <div class="timeline-content-wrap">
+          <div class="timeline-title">Agora — Escala e novos horizontes</div>
+          <div class="timeline-desc">Mais de 50 projetos entregues, parcerias com N8N, OpenAI e Claude AI, e um roadmap de novos produtos para levar automação inteligente ainda mais longe.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── VALUES ── -->
+  <div class="values-section" id="valores">
+    <div class="values-header">
+      <h2 class="feat-h2">O que nos move</h2>
+      <p class="feat-p" style="max-width:520px;">Seis princípios que guiam cada decisão, cada projeto e cada aula que entregamos.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">⚡</div>
+        <div class="value-title">Resultado acima de tudo</div>
+        <div class="value-desc">Não entregamos projetos, entregamos resultados mensuráveis. Cada solução tem métricas claras de sucesso definidas antes de começar.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔓</div>
+        <div class="value-title">Autonomia como objetivo</div>
+        <div class="value-desc">Queremos que nossos alunos e clientes não dependam de nós para sempre. O sucesso é quando eles voam com as próprias asas.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🔍</div>
+        <div class="value-title">Transparência radical</div>
+        <div class="value-desc">Nada de caixas pretas. Tudo que construímos é documentado, explicado e entregue com clareza total sobre como funciona.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🚀</div>
+        <div class="value-title">Velocidade com qualidade</div>
+        <div class="value-desc">Implementamos em dias, não meses — sem sacrificar robustez. Acreditamos que urgência e excelência não são opostos.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🤝</div>
+        <div class="value-title">Parceria de longo prazo</div>
+        <div class="value-desc">Cada cliente é um parceiro. Suporte contínuo, evoluções proativas e uma relação construída sobre confiança mútua.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">🧠</div>
+        <div class="value-title">Aprendizado constante</div>
+        <div class="value-desc">IA evolui toda semana. Nossa equipe também. Estamos sempre na fronteira do que é possível para trazer o melhor ao nosso ecossistema.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PRESS / PARCEIROS ── -->
+  <div class="press-section" id="parceiros">
+    <div class="press-label">Parceiros & Marcas que Confiaram na XPIRIA</div>
+    <div class="press-logos">
+      <img src="assets/meta-tech-provider.png" alt="Meta Tech Provider" style="height:32px;opacity:.5;filter:grayscale(50%);">
+      <span class="press-logo-text">Tramontina</span>
+      <span class="press-logo-text">Carmen Steffens</span>
+      <span class="press-logo-text">Berlanda</span>
+      <span class="press-logo-text">Madeira Madeira</span>
+      <span class="press-logo-text">N8N</span>
+      <span class="press-logo-text">OpenAI</span>
+      <span class="press-logo-text">Supabase</span>
+    </div>
+  </div>
+
+  <!-- ── CTA ── -->
+  <div class="cta-section">
+    <p style="font-size:var(--text-mini-size);color:var(--color-text-quaternary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;">Vamos conversar</p>
+    <h2 class="cta-h2">Pronto para transformar seu negócio?</h2>
+    <p class="cta-sub">Seja para aprender ou para ter uma solução construída para você, tudo começa com uma conversa.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5541985037379" class="btn-brand-lg">Quero Desenvolver Autonomia →</a>
+      <a href="https://wa.me/5541985037379" class="btn-outline-lg">Quero uma Solução Sob Medida</a>
+    </div>
+    <div class="cta-trust">
+      <span class="cta-trust-item">Sem compromisso</span>
+      <span class="cta-trust-item">Resposta em 24h</span>
+      <span class="cta-trust-item">Análise personalizada</span>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <img src="assets/logo-xpiria.png" alt="XPIRIA" style="height:24px;">
+          <p class="footer-tagline">AI & Automação para Negócios.<br>Avenida Paulista, 1636 — Andar 15<br>São Paulo - SP, 01310-200</p>
+        </div>
+        <div>
+          <div class="footer-col-h">Soluções</div>
+          <ul class="footer-links">
+            <li><a href="index.html#aprender">Aprenda com a Gente</a></li>
+            <li><a href="index.html#aprender">Solução Sob Medida</a></li>
+            <li><a href="index.html#solucoes">Agentes de IA</a></li>
+            <li><a href="index.html#solucoes">Automações N8N</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-h">Empresa</div>
+          <ul class="footer-links">
+            <li><a href="about.html">Quem Somos</a></li>
+            <li><a href="https://xpiria.dev/blog">Blog</a></li>
+            <li><a href="index.html#resultados">Resultados</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-h">Contato</div>
+          <ul class="footer-links">
+            <li><a href="tel:+5541985037379">(41) 9 8503-7379</a></li>
+            <li><a href="https://wa.me/5541985037379">WhatsApp</a></li>
+            <li><a href="https://instagram.com/xpiria.ai">Instagram</a></li>
+            <li><a href="https://www.youtube.com/@xpiria-AI">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bot">
+        <p class="footer-bot-p">© 2024 XPIRIA · Xpiria Ai Solutions Ltda · CNPJ: 60.184.707/0001-27</p>
+        <div class="footer-socials">
+          <a href="https://xpiria.dev/termos">Termos</a>
+          <a href="https://xpiria.dev/privacidade">Privacidade</a>
+          <a href="https://instagram.com/xpiria.ai">Instagram</a>
+          <a href="https://www.youtube.com/@xpiria-AI">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.value-card, .founder-card, .timeline-item').forEach(el => {
+      el.classList.add('reveal');
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+
+</html>
